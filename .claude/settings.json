@@ -57,8 +57,8 @@
           },
           {
             "type": "command",
-            "if": "Bash(git *)",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-shared-checkout.mjs\"",
+            "if": "Bash(git *)",
             "timeout": 30,
             "onFailure": "block"
           }
@@ -174,6 +174,16 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/statusline.mjs\"",
+    "padding": 1,
+    "refreshInterval": 30
+  },
+  "subagentStatusLine": {
+    "type": "command",
+    "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/subagent-statusline.mjs\""
+  },
   "enabledPlugins": {
     "context7@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
@@ -181,16 +191,8 @@
     "github@claude-plugins-official": true,
     "claude-security@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
-    "plugin-dev@claude-plugins-official": true
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/statusline.mjs\"",
-    "refreshInterval": 30,
-    "padding": 1
-  },
-  "subagentStatusLine": {
-    "type": "command",
-    "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/subagent-statusline.mjs\""
+    "plugin-dev@claude-plugins-official": true,
+    "m3l-mentor@monte3l": true,
+    "m3l-prompt-optimizer@monte3l": true
   }
 }
