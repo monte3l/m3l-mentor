@@ -47,7 +47,8 @@ Sources: [hooks](https://code.claude.com/docs/en/hooks),
 [sub-agents](https://code.claude.com/docs/en/sub-agents) and
 [agent teams](https://code.claude.com/docs/en/agent-teams).
 
-- **The `Bash` screen is conservative.** `guard-hub-src-writes.mjs` blocks
+- **The `Bash` screen is conservative.** A Monitor command reaches the hook as
+  `Bash` (probed on Claude Code 2.1.318). `guard-hub-src-writes.mjs` blocks
   redirects, `tee`, `sed -i`, `cp`/`mv` into a guarded path, an interpreter
   snippet that writes there, and a copy, move or removal of a parent
   (`rsync -a /tmp/x/ ./`, `rm -rf .`). It cannot see an interpreter running a
@@ -86,7 +87,35 @@ Sources: [hooks](https://code.claude.com/docs/en/hooks),
 - **What `onFailure: "block"` covers.** A failure is a hook that cannot start,
   times out, exits with any code other than 0 or 2, or prints invalid JSON. It
   has no effect on `Stop`, `SubagentStop`, `TaskCompleted`, `TeammateIdle` or
-  async hooks.
+  async hooks. A deliberate `exit 0` is not a failure, so
+  `guard-secret-writes`, `guard-git-push-signed` and `guard-double-background`
+  exit 2 themselves on a payload that is not a JSON object; the two style
+  guards (`guard-js-extension`, `guard-no-commonjs`) stay fail-open and handle
+  bad input by exiting 0. Because `guard-hub-src-writes`,
+  `guard-git-push-signed` and `guard-double-background` are also on `Bash`, a
+  missing `node` blocks every `Bash` call until fixed (run the command with the
+  `!` prefix to get past it). The push guard keeps one exception: when it
+  cannot work out the outgoing range it lets the push go, because the remote's
+  signed-commit rule is the authoritative layer. It runs git only in the
+  project's own repository, its worktrees and `CLAUDE_PROJECT_DIR`, so a push
+  aimed at another repository goes unvetted. It and `.claude/hooks/lib/signed-range.mjs`
+  are one unit: with the helper missing or older, a command that looks like a
+  `git push` is blocked and every other command passes. These guards are
+  local, best-effort checks and not a security boundary: a command built at
+  run time (a variable, a sourced script) or a secret split over several lines
+  gets past them, and the remote's signed-commit rule, secret scanning and the
+  DCO check are what hold.
+- **What `permissions.deny` covers.** It blocks reading `.env`, `.env.*`,
+  `secrets/`, `credentials.json` and `secrets.yaml` (which also covers `cat`,
+  `head` and `tail` on them in `Bash`) and editing `pnpm-lock.yaml`,
+  `package-lock.json`, `yarn.lock` and the repository's `.git/` directory. It
+  does not cover `grep -r`, a script that opens the file itself, a subprocess
+  such as `pnpm install` rewriting the lock file, or a linked worktree, where
+  `.git` is a file.
+- **Overriding the guard deliberately.** Run the command yourself with the `!`
+  prefix at the Claude Code prompt, or edit the hook's registration in
+  `.claude/settings.json`. Hub-and-spoke is a convention backed by a guard that
+  raises the bar, not a proof.
 
 ## Dispatch sizing
 
@@ -172,7 +201,7 @@ Sources: [hooks](https://code.claude.com/docs/en/hooks),
   `guard-branch-isolation.mjs` let a top-level `src/`/`tests/` write through
   unblocked, check `/status`'s "Setting sources" line for a managed source
   before debugging the hook script itself -- a managed `allowManagedHooksOnly`
-  policy (CLAUDE.md's "Agent Operating Model") means only managed hooks
+  policy (see "Managed settings outrank every project file" above) means only managed hooks
   run, with no repo-visible signal that it's active.
 - **A templated dispatch prompt needs a per-target assumption check, not
   just a per-target file-list check.** Verify the template's implicit
