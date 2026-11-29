@@ -57,6 +57,12 @@
           },
           {
             "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-shell-portability.mjs\"",
+            "onFailure": "block",
+            "timeout": 30
+          },
+          {
+            "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-shared-checkout.mjs\"",
             "if": "Bash(git *)",
             "timeout": 30,
@@ -179,10 +185,6 @@
     "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/statusline.mjs\"",
     "padding": 1,
     "refreshInterval": 30
-  },
-  "subagentStatusLine": {
-    "type": "command",
-    "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/subagent-statusline.mjs\""
   },
   "enabledPlugins": {
     "context7@claude-plugins-official": true,
