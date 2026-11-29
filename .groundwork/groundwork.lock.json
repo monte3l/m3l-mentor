@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "kind": "m3l-groundwork/lock",
+  "baseVersion": "1.6.1",
+  "origin": "fresh",
+  "tokens": {
+    "PROJECT_NAME": "m3l-mentor",
+    "YEAR": "2026"
+  },
+  "via": "fresh",
+  "updatedAt": "2026-11-29T14:45:04.994Z",
+  "skip": [
+    ".claude/hooks/guard-js-extension.mjs",
+    "CLAUDE.md",
+    "README.md",
+    "bin/check-exports.mjs",
+    "bin/check-file-budget.mjs",
+    "bin/check-harness.mjs",
+    "bin/check-node-version.mjs",
+    "bin/check-toolchain.mjs",
+    "bin/file-budget-baseline.json",
+    "bin/lib/agent-roster.mjs",
+    "bin/lib/frontmatter.mjs",
+    "bin/lib/harness-rules.mjs",
+    "bin/lib/protected-paths.mjs",
+    "bin/lib/report.mjs",
+    "bin/lib/signed-range.mjs",
+    "bin/lib/toolchain-rules.mjs",
+    "bin/lib/verify-steps.mjs",
+    "bin/lib/verify-steps.packs.json",
+    "bin/lint-commit.mjs",
+    "bin/strip-claude-trailers.mjs",
+    "bin/verify.mjs",
+    "src/index.ts",
+    "tests/index.test.ts",
+    "tsconfig.build.json"
+  ],
+  "files": [
+    {
+      "path": ".claude/agents/Explore.md",
+      "source": "core",
+      "baseSha256": "cc09edd676ee3cae0526c38ce41d6232f86677900ef4f9ac4bf83170994afba4",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/agents/code-implementer.md",
+      "source": "core",
+      "baseSha256": "c6595afe3717e6c3ff616c91746b25a0129fb3a5809774cf231420a22240ac12",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/agents/code-reviewer.md",
+      "source": "core",
+      "baseSha256": "c10a11d2089548469856ff61314d12fcc4226248351454be4a9dab9449c37378",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/agents/silent-failure-hunter.md",
+      "source": "core",
+      "baseSha256": "2771422a0af3a30dd4b19d2c9be8682586022e59ac6307fdc818c4be9c348cba",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/agents/test-author.md",
+      "source": "core",
+      "baseSha256": "44d5cfefed93ee1ed77b20a05dff2915129af34b6b7d94ca0c3c7878f79ce83e",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/agents/type-design-analyzer.md",
+      "source": "pack:quality",
+      "baseSha256": "663870e935b5468a44783e01ad220eed9925b53edea78674e240c1e5b43764f1",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/guard-branch-isolation.mjs",
+      "source": "core",
+      "baseSha256": "608bf2978b4ff0745c3be31f8ccc14e5282f516cff9ee6aff8df2ddbd0eecf8a",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/guard-double-background.mjs",
+      "source": "core",
+      "baseSha256": "ee832f221e6b285c6f3e8dc5ba500144568fadbdc019d75434ccc97a751c6a39",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/guard-git-push-signed.mjs",
+      "source": "core",
+      "baseSha256": "c1c5b0fc78b5c3f29cc7858160765591b207796fd6534521b61e9e80021bc109",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/guard-hub-src-writes.mjs",
+      "source": "core",
+      "baseSha256": "d02b2e6a8c01002568d560e3eb6afb453865783a38b1675737670c6c9c28d57f",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/guard-js-extension.mjs",
+      "source": "core",
+      "baseSha256": "c795435b4df68e781f1615349397e4bf0cf6e6d87cfab78703a08f4487fa4831",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/guard-no-commonjs.mjs",
+      "source": "core",
+      "baseSha256": "59a9b156e32b9b81b3a78d5ae2e219938449057871331dd08cad1987f829ca86",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/guard-protected-paths.mjs",
+      "source": "core",
+      "baseSha256": "9751a18dce72f5f65e199bc13e449c29376b9f81961aa706b710c5979bc1ef69",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/guard-readonly-bash.mjs",
+      "source": "pack:harness-extras",
+      "baseSha256": "a74f2f8c8a2711b873ba362e909d0fd8d9accb13ee86b7f5bb33bbb0879a403b",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/guard-secret-writes.mjs",
+      "source": "core",
+      "baseSha256": "8137b9cc41044165e568573dbc6e2fc66f1c535a32434e1c554cba7e78dee91a",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/guard-shell-portability.mjs",
+      "source": "pack:harness-extras",
+      "baseSha256": "6c4a36a1aee9dae1353de86de116e346ae265d8249c0373c75951d124668bc63",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/inject-decision-gate.mjs",
+      "source": "core",
+      "baseSha256": "6a421cbcc7b2b6bf0f8ae22bb2be62e1a0f5a4ab6099236f50be993771635cb1",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/post-edit-verify.mjs",
+      "source": "core",
+      "baseSha256": "6a1272ba0f21ee812d50031e9c9e66350547760c4cdcb8b73bd77d520eec6787",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/reinject-compact-handoff.mjs",
+      "source": "pack:harness-extras",
+      "baseSha256": "e12a23d07ecde4c51256e1b7e0727ff359b44351ec0202a274730157b11a934d",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/statusline-layout.mjs",
+      "source": "pack:statusline",
+      "baseSha256": "709ca53a70fc79124f719e7eff864d700fa45543b2f1edb2b70a16fbdf2f95dc",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/statusline.mjs",
+      "source": "pack:statusline",
+      "baseSha256": "ea6f4af769a46aece0c3881c3ca9031246590bcae6a7e8c9764a56264eb4765b",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/write-compact-handoff.mjs",
+      "source": "pack:harness-extras",
+      "baseSha256": "82dbd447d1d2bf4e98ac8ce2cee9763872127e4785a7bc6e2ce1bd25332af223",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/rules/agent-dispatch.md",
+      "source": "core",
+      "baseSha256": "769273c2da230cef73bec94fa33ad7192a6b31a908a7e15aeebb4d3a8dd4f100",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/rules/refactoring.md",
+      "source": "core",
+      "baseSha256": "68f2e1d7f894866ffa383d0f879128e12d23f9e572e534d875092a2669b0dba5",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/rules/src.md",
+      "source": "core",
+      "baseSha256": "0221d86c191615b0971ed61a49c388d64db4fcd9d74b85a55df372aea61644e7",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/rules/tests.md",
+      "source": "core",
+      "baseSha256": "2539e3a92217829007abe47e968d1a2d112cc84ed975fca9859811bf36b90651",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/settings.json",
+      "source": "core",
+      "baseSha256": "0d622e6cdf5b9eeea649bbc1348631f67e0e29674970a2f512ee84e893bb5e6d",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/creating-prs/SKILL.md",
+      "source": "core",
+      "baseSha256": "1046eb214c9954e325a21eb7bce4422596018505124acddcef2f2592046c22f1",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/customize/SKILL.md",
+      "source": "skill",
+      "baseSha256": "4b9a1ed0670bf2ada6c7220f2fb045d77d0a609a1833e741e61adc1675f5a994",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/customize/add-pack.md",
+      "source": "skill",
+      "baseSha256": "1595df6c1f4a5617e78da0c713c322cc1998b55e4359a702d0e34ce94dc7a287",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/customize/domain-map.ts",
+      "source": "skill",
+      "baseSha256": "ba76945b1245cbc5648ea759a63a816fc64f8dd48eca11e0e6fd7535411b48e0",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/customize/kind-facet-map.ts",
+      "source": "skill",
+      "baseSha256": "020892989c4f7c5f772458b4b000741f4a41c84b90d7e27c8c391fbeeb6b76fb",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/customize/pack-install.md",
+      "source": "skill",
+      "baseSha256": "c4f3f79c9953cb8d2753d5fa56a71dd6ff9a4ea7bc84350c8b4636aa1daf8418",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/customize/pack-map.ts",
+      "source": "skill",
+      "baseSha256": "e9fa45d46356e6583e222fdc0a6a25e5a9642ff4e2e166a8ad91517962826e4e",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/customize/plugin-map.ts",
+      "source": "skill",
+      "baseSha256": "e7bd31b86e13571c7c60f96ac9e298c7b3fe273c4fc7fb44e96aa37719cbfd6a",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/customize/step-0-reconcile.md",
+      "source": "skill",
+      "baseSha256": "f5e99bbcebfec91d1bebe1528462c5b2a3181eb8a29f22e283c95b33794f26ce",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/customize/step-3-round-1.md",
+      "source": "skill",
+      "baseSha256": "f6ad8280f0baef8aecd196d879a446d8dd10a4fcc632967ba5719a6930627d47",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/customize/update.md",
+      "source": "skill",
+      "baseSha256": "f5e65cfc3db15a78ff63d5d90dfa1d0ae1e6a1958dabfd62abb624638316b696",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/finishing-work/SKILL.md",
+      "source": "core",
+      "baseSha256": "cd38b10cd51e90f710e94a631146349a7ea406ee5ec6a91a47b4de9ff31651a1",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/harness-guidance/SKILL.md",
+      "source": "core",
+      "baseSha256": "6f6c4116409ed5cb9daa46eb4d4b403d163fedff91ed54c25ec8d0bf5943c4d8",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/harness-guidance/references/official-sources.md",
+      "source": "core",
+      "baseSha256": "072692397aadada92a462cbce4ac633082af92e58b81419a0c4f4e3b675d7f81",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/reviewing-dependabot-prs/SKILL.md",
+      "source": "pack:github",
+      "baseSha256": "15f1bb7922ad2db21c0bf490d0af9906029c602ce2987854b8562d9c5e82b70d",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/starting-work/SKILL.md",
+      "source": "core",
+      "baseSha256": "cb043c0db6ecb69cde1f6b0b691646ecfda0da6aeab5c7c07e35f0eae52948be",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/subagent-rows/.claude-plugin/plugin.json",
+      "source": "pack:statusline",
+      "baseSha256": "58afa49b36276f950d5f31525f528970de0a480b680918eb9e342a10ee8eeded",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/subagent-rows/hooks/hooks.json",
+      "source": "pack:statusline",
+      "baseSha256": "8637ac3cd170c14cfc163513ec5a5ff6285d3dc02dad244ccc44a1eee45ca152",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/subagent-rows/hooks/register.mjs",
+      "source": "pack:statusline",
+      "baseSha256": "361c16eb8541ed0ced5806d0f62a5381139214740f80f760198140ef2a510943",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/subagent-rows/hooks/row-format.mjs",
+      "source": "pack:statusline",
+      "baseSha256": "b1bac6187cacd8dfd52037d51d4f3ee8352c968bf20117b952e84beb77a032c4",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/triaging-ci/SKILL.md",
+      "source": "core",
+      "baseSha256": "cb39e32c8fd386a78f69b5b5bb9df0f3b8b4c0daaa80f40382b9565dcb1733de",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/triaging-scan-alerts/SKILL.md",
+      "source": "pack:github",
+      "baseSha256": "19253050fdb8695b130f110ee2095ba31082dd19ca7ebd414e1e9a52e268927b",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/typescript-guidance/SKILL.md",
+      "source": "core",
+      "baseSha256": "9f95e777a24d1cd65735b3a3cb50fdb0c34e4864fdf190dd3e84a18da0ed74a9",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/typescript-guidance/references/area-catalog.md",
+      "source": "core",
+      "baseSha256": "114ceb989201e1839d29ce7dd18a50c7caaa7799319dd865763493b5108dde98",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/typescript-guidance/references/tooling-sources.md",
+      "source": "core",
+      "baseSha256": "2fef17dba16b935207e2ef815e210266cef2352e4af9e22a3b8191f211d8124d",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/typescript-guidance/references/typescript-sources.md",
+      "source": "core",
+      "baseSha256": "e999d8f35a5b352ebffa87988cb4250096a1df5efdfe1040228e8b714533428f",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/watching-pr-checks/SKILL.md",
+      "source": "pack:github",
+      "baseSha256": "3a17518b9e06b0ecfec06b4cfcaa417312b57aa90b5e35a9fd479a6fba8db44a",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/writing-commits/SKILL.md",
+      "source": "core",
+      "baseSha256": "7b3c68748eab6d3937abf2c1fa09214847f40651a15c8dc21c99d9c1385cfaba",
+      "status": "kept"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "source": "core",
+      "baseSha256": "d863fbaab18bdbaa83d84134ac645465acd2d7d4fd8ea0e4a7d565064861abbc",
+      "status": "installed"
+    },
+    {
+      "path": ".github/dependency-review-config.yml",
+      "source": "core",
+      "baseSha256": "cc1921101a2d030900bdc543e35b6e76de97d2a5e416ca693b45e56738620cfe",
+      "status": "kept"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "source": "core",
+      "baseSha256": "2bef1ffa09a81065e15ee0962a3eb16020ae4163fa06db8386c5dfd419c79979",
+      "status": "installed"
+    },
+    {
+      "path": ".github/workflows/dependency-review.yml",
+      "source": "core",
+      "baseSha256": "7d5db4b6f7056ed45f9cb2e93c058dc9fdd9ecbedb5a11e2eb831f43c3765766",
+      "status": "installed"
+    },
+    {
+      "path": ".github/workflows/gitleaks.yml",
+      "source": "pack:supply-chain",
+      "baseSha256": "ff0cd1e188407ec804173d835c75e2633f87d2ef7127a8a49c1eb8b724852110",
+      "status": "installed"
+    },
+    {
+      "path": ".github/workflows/scorecard.yml",
+      "source": "pack:supply-chain",
+      "baseSha256": "96340e8a4153db6262b48f9a5e0ccd7ce34d068aaad9797339b85f954ef02aed",
+      "status": "kept"
+    },
+    {
+      "path": ".github/workflows/security-audit.yml",
+      "source": "core",
+      "baseSha256": "1b4b2b4cf638530f2c30ff7d0953bdb3a0a259efc285d2816146b0d4c48c0d0b",
+      "status": "installed"
+    },
+    {
+      "path": ".gitignore",
+      "source": "core",
+      "baseSha256": "54f4e895245bbfb55e66f948a0741dbd6def043c0aa033ac59198860114dcedc",
+      "status": "installed"
+    },
+    {
+      "path": ".gitleaks.toml",
+      "source": "pack:supply-chain",
+      "baseSha256": "27630a96d6c55755cc37620f3933d5cab94b1eb78a726a32e11212972525d76e",
+      "status": "installed"
+    },
+    {
+      "path": ".node-version",
+      "source": "core",
+      "baseSha256": "20d2add851bf39edcc6b5e830930f962db7e19dffa2cab8610eed551eda6c302",
+      "status": "kept"
+    },
+    {
+      "path": ".npmrc",
+      "source": "core",
+      "baseSha256": "7151cf397def0c2cb0ab65643701d27d335a72c90f775675b5f826bc7005818a",
+      "status": "installed"
+    },
+    {
+      "path": ".prettierignore",
+      "source": "core",
+      "baseSha256": "d8e6e0c27c105639259e47f089cf276627fe0221def8f63978bf4bc4f8ff5f9a",
+      "status": "installed"
+    },
+    {
+      "path": ".prettierrc.json",
+      "source": "core",
+      "baseSha256": "605fe2044260c3dba7f48c63bdce3c48d572ed2be661484b36c1e5ff2dbe9922",
+      "status": "installed"
+    },
+    {
+      "path": "CLAUDE.md",
+      "source": "core",
+      "baseSha256": "a156da5f66732ab5886f1e3d6e6e0383a3346bece439f1bb022f787b9b12fc3e",
+      "status": "installed"
+    },
+    {
+      "path": "README.md",
+      "source": "core",
+      "baseSha256": "a2c78405494bdbdf1ead33d618fbc76db00018e5eb4cf768e921ddd8d7b3f9b1",
+      "status": "installed"
+    },
+    {
+      "path": "bin/check-exports.mjs",
+      "source": "core",
+      "baseSha256": "e1fdc6e2819ef42b5a9cbf4cee2eee1e814b4bdf6ca26d59fa401eccf0d8218b",
+      "status": "installed"
+    },
+    {
+      "path": "bin/check-file-budget.mjs",
+      "source": "pack:quality",
+      "baseSha256": "ae7781b6de48825ee17e8371bd06d8df5e25e52c813565c2f828ce30cd61577d",
+      "status": "installed"
+    },
+    {
+      "path": "bin/check-harness.mjs",
+      "source": "core",
+      "baseSha256": "9d36f1ee20ee71d9264dd5484a82269ca8e07f1f0e64bd0d43b7dd06ec5ed527",
+      "status": "installed"
+    },
+    {
+      "path": "bin/check-node-version.mjs",
+      "source": "core",
+      "baseSha256": "e3dbba0f799f6a181b0be0ff99e610f10798864b324eb28a2cc1ec858443f78e",
+      "status": "installed"
+    },
+    {
+      "path": "bin/check-toolchain.mjs",
+      "source": "core",
+      "baseSha256": "00edc7fae95872b9c081ea50b44bac6eae1968929023574709d93eba16974ab4",
+      "status": "installed"
+    },
+    {
+      "path": "bin/file-budget-baseline.json",
+      "source": "pack:quality",
+      "baseSha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "status": "installed"
+    },
+    {
+      "path": "bin/lib/agent-roster.mjs",
+      "source": "core",
+      "baseSha256": "ac3f49d31383164b638025f2c353dda3fece4144434d04707dced8ae71d0a3c3",
+      "status": "installed"
+    },
+    {
+      "path": "bin/lib/frontmatter.mjs",
+      "source": "core",
+      "baseSha256": "dd249f506caef5956257ea43409cda96ea32c6ac42049f1b5664d7876e8028f1",
+      "status": "installed"
+    },
+    {
+      "path": "bin/lib/harness-rules.mjs",
+      "source": "core",
+      "baseSha256": "59f828e265c120c33e15b511f58174529cd7b08d08e2a82caf0583035db4c482",
+      "status": "installed"
+    },
+    {
+      "path": "bin/lib/protected-paths.mjs",
+      "source": "core",
+      "baseSha256": "b4bf02924aa9cbd751a0d8e0c65e449bc5ff978ecf142c1132c545002b1b29cf",
+      "status": "installed"
+    },
+    {
+      "path": "bin/lib/report.mjs",
+      "source": "core",
+      "baseSha256": "eac1d571073aad9225b94b083734aa97712547c44a1edb1d5989ca57d63f3c4c",
+      "status": "installed"
+    },
+    {
+      "path": "bin/lib/signed-range.mjs",
+      "source": "core",
+      "baseSha256": "9a2ebb49c674b998f2609b0e5ef0db231de8c274c2078e02437662c1e613cc36",
+      "status": "installed"
+    },
+    {
+      "path": "bin/lib/toolchain-rules.mjs",
+      "source": "core",
+      "baseSha256": "cf0feb340debff9d5b594f89ed61eff4157342e0f1c57206ebfa5fa2d1b4586e",
+      "status": "installed"
+    },
+    {
+      "path": "bin/lib/verify-steps.mjs",
+      "source": "core",
+      "baseSha256": "f9b9c63fde4dd704c4111ff266be277807f4d898358abb60282eccdea8fc7b22",
+      "status": "installed"
+    },
+    {
+      "path": "bin/lib/verify-steps.packs.json",
+      "source": "core",
+      "baseSha256": "21f2b54759399b84b5a6d751b9591899aefba16edf0a91586259ad52a08b85a7",
+      "status": "installed"
+    },
+    {
+      "path": "bin/lint-commit.mjs",
+      "source": "core",
+      "baseSha256": "213454f0a50b3e17b33d7a7c3d3152cca40e415c3fc6006c34c6d58156541523",
+      "status": "installed"
+    },
+    {
+      "path": "bin/strip-claude-trailers.mjs",
+      "source": "core",
+      "baseSha256": "5d7979d45cf4f815d3153545a154cd0227cc5c7c8958f610db7af50466861861",
+      "status": "installed"
+    },
+    {
+      "path": "bin/verify.mjs",
+      "source": "core",
+      "baseSha256": "a03e518ee8cb0604a2a5c06fd0bfd596f7399c25acfae5a14067f735dbdc5ed7",
+      "status": "installed"
+    },
+    {
+      "path": "commitlint.config.js",
+      "source": "core",
+      "baseSha256": "e88155b67259a992ff95cc32b668d55c3f01a237294d9c2ec8b0958880583506",
+      "status": "installed"
+    },
+    {
+      "path": "docs/research/harness-refresh.md",
+      "source": "core",
+      "baseSha256": "35151b4eec6708d56290b96eeef589f3b9ee5b0e14e83480a7c280b9426f67f3",
+      "status": "installed"
+    },
+    {
+      "path": "docs/research/typescript-refresh.md",
+      "source": "core",
+      "baseSha256": "cdfee44f9e6626676eac1863c81d7b8adf3047c850a9ef9bc5e4877fa647959b",
+      "status": "installed"
+    },
+    {
+      "path": "eslint.config.js",
+      "source": "core",
+      "baseSha256": "7e292910b427ef2c98a646972d7d9f798cc47b7cf6219197ce4d1417735855d1",
+      "status": "installed"
+    },
+    {
+      "path": "knip.json",
+      "source": "core",
+      "baseSha256": "0fbd5245d749e2d76a02112c53d64605403a10eee331f40b7bb498e564a764f8",
+      "status": "kept"
+    },
+    {
+      "path": "lefthook.yml",
+      "source": "core",
+      "baseSha256": "a1c0ba41d07d54251f793e01ce90bed4a20c11c889800179aa0364af1c775fcf",
+      "status": "installed"
+    },
+    {
+      "path": "package.json",
+      "source": "core",
+      "baseSha256": "de9eb70ee8bee0bb6852ddd9ae14aeb12e779fb81078a039e660a6176461c15c",
+      "status": "installed"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "source": "core",
+      "baseSha256": "63b250ec6d14fd532e789c9104bda320acae23fbab305dac9aa3e71ce3d4591d",
+      "status": "installed"
+    },
+    {
+      "path": "src/index.ts",
+      "source": "core",
+      "baseSha256": "48c4799dde9446352c119cb792ccaa24e6bf0851382728df72da9d93d49a27a4",
+      "status": "installed"
+    },
+    {
+      "path": "tests/index.test.ts",
+      "source": "core",
+      "baseSha256": "3c28f9dbd6162cd61ec886a6a006d3269a20d576054a920d352c2f6fc4bd5590",
+      "status": "installed"
+    },
+    {
+      "path": "tsconfig.base.json",
+      "source": "core",
+      "baseSha256": "1eafe22477e85d13ca61bee5a10d75f1e6edeae4b995a6835ed8628e0d40a227",
+      "status": "installed"
+    },
+    {
+      "path": "tsconfig.build.json",
+      "source": "core",
+      "baseSha256": "050e53cb5c1e9d81f938fa6dce93ed4243a794db8af36f609002da8e75df4def",
+      "status": "installed"
+    },
+    {
+      "path": "tsconfig.json",
+      "source": "core",
+      "baseSha256": "a7d13b8bb7a409d9deeefd6d85ff4f4c98091c0e3ca4d68f30390b1aa51fd57d",
+      "status": "installed"
+    },
+    {
+      "path": "vitest.config.ts",
+      "source": "core",
+      "baseSha256": "c9e1d9594a0b97676980362718bdb0f21c875111eda66da426fdd12c91a515a6",
+      "status": "installed"
+    }
+  ]
+}
