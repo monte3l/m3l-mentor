@@ -191,7 +191,7 @@
   "osps_do_05_01_status": "Met",
   "osps_do_06_01_justification": "https://github.com/monte3l/m3l-mentor/blob/main/CONTRIBUTING.md#dependencies describes how dependencies are selected, pinned and tracked. The plugin has no runtime dependency.",
   "osps_do_06_01_status": "Met",
-  "osps_do_07_01_justification": "https://github.com/monte3l/m3l-mentor/blob/main/CONTRIBUTING.md#building-and-testing and https://github.com/monte3l/m3l-mentor/blob/main/README.md#working-on-this-repo. Nothing is built: a checkout needs Node 24.3 or newer, and pnpm to run the checks.",
+  "osps_do_07_01_justification": "https://github.com/monte3l/m3l-mentor/blob/main/CONTRIBUTING.md#building-and-testing and https://github.com/monte3l/m3l-mentor/blob/main/README.md#working-on-this-repo. Nothing is built: a checkout needs Node 22.18 or newer, and pnpm to run the checks.",
   "osps_do_07_01_status": "Met",
   "osps_gv_01_01_justification": "https://github.com/monte3l/m3l-mentor/blob/main/docs/GOVERNANCE.md#roles-and-members-with-access names enri3l and giulmonte, the only people with access.",
   "osps_gv_01_01_status": "Met",

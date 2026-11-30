@@ -13,7 +13,7 @@ and tailored with `/customize` for the plugin kind on Node.
 ## Tech Stack
 
 TypeScript, `strict: true`, ESM only (`"type": "module"`), compiled with
-`tsc` — no bundler by default. Package manager: `pnpm`. Node 24+ only
+`tsc` — no bundler by default. Package manager: `pnpm`. Node 22.18+ only
 (`.node-version` is the authority; `check:node-version` gates drift).
 
 ## Commands

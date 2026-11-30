@@ -40,7 +40,7 @@ Report a suspected security vulnerability privately. See
 
 ## Building and testing
 
-Install pnpm and Node 24 or newer (`.node-version` is the authority), then run
+Install pnpm and Node 22.18 or newer (`.node-version`, 26, is the authority), then run
 the commands in the [README](README.md#working-on-this-repo).
 
 | When                                           | What runs                                                                                                                                                                                                                                                                                                                                        |
