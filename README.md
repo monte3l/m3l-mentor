@@ -255,11 +255,15 @@ ever asks to fetch some other domain, deny it.
   Code [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md),
   read 2026-11-25. Only 2.1.327 was run live; the releases in between rest on
   the changelog alone. `claude plugin eval` needs 2.1.269 or newer.
-- **Node 24.3 or newer** on your `PATH`, because the hooks and the CLI run as
-  `node src/...ts`. Node removes the types itself, so nothing is built. Node
-  24.0 to 24.2 print an experimental-feature warning every time they run
-  TypeScript, and 24.3 does not. `.node-version` (24) is the authority for
-  development, and `engines` in `package.json` says `>=24.3.0`.
+- **Node 22.18 or newer** on your `PATH`, because the hooks and the CLI run as
+  `node src/...ts`. Node removes the types itself, so nothing is built. That
+  works with no flag from Node 22.18 (the first 22 release that does). Node
+  22.17 and earlier fail with `ERR_UNKNOWN_FILE_EXTENSION`. Node 24.0 to 24.2
+  print an experimental-feature warning every time they run TypeScript, which
+  the hooks' `--disable-warning=ExperimentalWarning` flag hides, and 24.3 does
+  not print it. `.node-version` (26) is the authority for development, and 26
+  is the Active LTS. CI also runs Node 24 and 22, and `engines` in
+  `package.json` says `>=22.18.0`.
 - **pnpm**, only to work on a checkout: its checks and tests. Nothing is built,
   so a plain clone already runs.
 

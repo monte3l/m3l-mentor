@@ -77,7 +77,7 @@ describe("hooks/hooks.json", () => {
           expect(hook.type).toBe("command");
           expect(hook.command).toBe("node");
           // The flag silences the type-stripping warning that Node 24.0 to
-          // 24.2 print on stderr; later releases print none.
+          // 24.2 print on stderr; Node 22.18 and 24.3 and later print none.
           expect(hook.args).toHaveLength(2);
           expect(hook.args?.[0]).toBe("--disable-warning=ExperimentalWarning");
           expect(hook.args?.[1]).toMatch(

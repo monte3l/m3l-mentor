@@ -48,7 +48,8 @@ export function requireScript(relative: string): void {
 /**
  * Runs an entry point the way hooks/hooks.json does, with a controlled
  * environment. The flag matches hooks.json: Node 24.0 to 24.2 prints an
- * experimental-feature warning for type stripping, and later releases do not.
+ * experimental-feature warning for type stripping, and Node 22.18 and 24.3
+ * and later do not.
  */
 export function runScript(
   relative: string,
