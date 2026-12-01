@@ -31,8 +31,7 @@ file and any topics it needs.
 ## Next 12 months
 
 - **Keep the OpenSSF Silver badge and Baseline 3 current.** Both were reached on
-  2026-11-17 (tracked in
-  [#67](https://github.com/monte3l/m3l-mentor/issues/67)). The answers in
+  2026-11-17, so this is upkeep and not an open issue. The answers in
   `.bestpractices.json` are refreshed with each release so they stay true of the
   repository. Gold is not the goal: see
   [Governance](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet) for
