@@ -75,9 +75,9 @@ Claims the project relies on but has not checked. Each row names the source and
 the date it was last looked at, so a reader can judge it. Open an issue of type
 Verify when someone intends to check one.
 
-| Claim                                                                                                  | Source                                                                                                                                                       | Date       |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| A `claude plugin eval` case cannot seed `CLAUDE_PLUGIN_DATA`, set `userConfig` or run two live prompts | [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals.md): it documents none of the three, and says nothing on whether they are unsupported | 2026-11-26 |
+| Claim                                                                                                  | Source                                                                                                                                                                         | Date       |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
+| A `claude plugin eval` case cannot seed `CLAUDE_PLUGIN_DATA`, set `userConfig` or run two live prompts | [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals.md): it documents none of the three, and says nothing on whether they are unsupported (tracker: M3L-40) | 2026-11-26 |
 
 ## What this project will not do
 
