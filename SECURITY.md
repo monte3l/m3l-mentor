@@ -92,7 +92,7 @@ web fetch tool. These are the credentials the repository's automation uses.
 
 | Secret                                             | Scope                                                                                                 | Reaches                                                                                                                                  |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `RELEASE_APP_CLIENT_ID`, `RELEASE_APP_PRIVATE_KEY` | Organization secrets, passed by name to `release.yml` only                                            | A GitHub App, installed in every organization repository, that opens the release pull request, creates the tag and publishes the release |
+| `RELEASE_APP_CLIENT_ID`, `RELEASE_APP_PRIVATE_KEY` | Secrets of the `release` environment, limited to `main`, read by the token jobs of `release.yml`      | A GitHub App, installed in every organization repository, that opens the release pull request, creates the tag and publishes the release |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`    | Secrets of the `docs-cloudflare` environment, limited to `main`, read by the deploy job of `docs.yml` | Deploys the static docs site                                                                                                             |
 | `JANITOR_APP_CLIENT_ID`, `JANITOR_APP_PRIVATE_KEY` | Secrets of the `env-janitor` environment, limited to `main`, read by `environments.yml`               | A GitHub App that deletes stale deployment environments                                                                                  |
 | `GITLEAKS_LICENSE`                                 | Organization secret shared with this repository                                                       | A free license for the Gitleaks action. It reads nothing in the repository                                                               |
@@ -114,7 +114,9 @@ pull request workflow gets none, except the Gitleaks license.
 **Rotating.** Each GitHub App's private key and the Cloudflare token are rotated
 at least once a year, and the Gitleaks license is renewed annually. The old value
 is revoked when the new one is in place. GitHub shows no expiry date for the App
-keys, so they are rotated by hand. The App keys and the Cloudflare token were
+keys, so they are rotated by hand, with `bin/env-secrets.sh set NAME` in
+`monte3l/.github`, which writes a key to the environment of every repository that
+has one. The App keys and the Cloudflare token were
 last rotated on 2026-12-01 and are next due on 2027-12-01. `ANTHROPIC_API_KEY`
 was issued on 2026-11-25 and expires on 2026-12-25.
 
