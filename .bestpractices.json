@@ -329,6 +329,8 @@
   "tests_are_added_status": "Met",
   "tests_documented_added_justification": "https://github.com/monte3l/m3l-mentor/blob/main/CONTRIBUTING.md#pull-requests and the pull request template both state the policy.",
   "tests_documented_added_status": "Met",
+  "two_person_review_justification": "The main ruleset requires an approval from someone other than the author, with no bypass. As of 2026-12-02 all 137 merged pull requests carry one. giulmonte approved all 92 that enri3l wrote. An App opened the other 45: giulmonte approved 16 and enri3l alone 29, so an App release pull request that enri3l approves for their own release has no second human reviewer in effect. Counting only the pull requests a second person approved, the share is 108 of 137 (79%). See https://github.com/monte3l/m3l-mentor/blob/main/docs/GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet. Gold only.",
+  "two_person_review_status": "Met",
   "updateable_reused_components_justification": "The reused components are npm packages and GitHub Actions, pinned by lockfile and commit SHA. Dependabot proposes bumps to the Action pins and the tool lockfiles, and pnpm audit covers the root packages. Nothing is copied into the source.",
   "updateable_reused_components_status": "Met",
   "version_semver_justification": "Releases follow Semantic Versioning: see the Versioning policy in https://github.com/monte3l/m3l-mentor/blob/main/README.md.",

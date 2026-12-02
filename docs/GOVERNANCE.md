@@ -104,6 +104,15 @@ whose only contributors belong to one organization. Each is recorded as
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `bus_factor`                | It needs two or more people able to run the project and direct it. Direction rests with one maintainer today                                                                   |
 | `contributors_unassociated` | It needs two significant contributors who are not affiliated with the same organization. Both people with access belong to `monte3l`, so it needs contributors from outside it |
-| `two_person_review`         | It counts the share of recent changes reviewed by someone other than the author. Review is required on every change now, but the project is new and the share has to build up  |
+
+`two_person_review` is **Met**, counted by pull request. The `main` ruleset
+requires an approval from someone other than the author, with no bypass, and as
+of 2026-12-02 all 137 merged pull requests carry one. giulmonte approved all 92
+that enri3l wrote. An App opened the other 45: giulmonte approved 16 of them
+(two with enri3l) and enri3l alone approved 29. The rule's wording is met for
+all 137, but an App pull request that enri3l approves for their own release has
+no second human reviewer in effect. Counting only the pull requests a second
+person approved, the share is 108 of 137 (79%), still above the 50% the
+criterion asks for.
 
 This is why the Silver badge, not Gold, is the target.
