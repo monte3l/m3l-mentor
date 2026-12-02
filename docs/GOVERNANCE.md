@@ -10,6 +10,11 @@ The model is a single maintainer with final say, sometimes called a BDFL
 also gives an honest account of the OpenSSF Gold criteria that one active
 maintainer cannot meet.
 
+This file adds to the
+[organization's governance](https://github.com/monte3l/.github/blob/main/GOVERNANCE.md),
+which also covers emergency changes, what happens when someone leaves and where
+to take a concern. It may tighten those rules but never loosens them.
+
 ## Decision-making
 
 - **Day-to-day changes** (fixes, docs, dependency bumps) are proposed as a pull
@@ -27,16 +32,16 @@ maintainer cannot meet.
 
 ## Roles and members with access
 
-| Role                          | Held by                                                                    | Responsibilities                                                                                                                                                                                       |
-| ----------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Maintainer**                | [Enrico Lionello](https://github.com/enri3l), `monte3l` organization owner | Reviews and merges pull requests, triages issues, decides on design and releases                                                                                                                       |
-| **Second owner and reviewer** | [giulmonte](https://github.com/giulmonte), `monte3l` organization owner    | Code owner: approves the maintainer's pull requests, since the ruleset needs an approval from someone other than the author. Has also authored a large share of the commits, so is an active co-author |
-| **Security contact**          | The maintainer                                                             | Receives reports through [private vulnerability reporting](../SECURITY.md#reporting-a-vulnerability) and follows its response process                                                                  |
-| **Contributor**               | Anyone who opens an issue or a pull request                                | Follows [`CONTRIBUTING.md`](../CONTRIBUTING.md). Has no merge or release authority                                                                                                                     |
+| Role                          | Held by                                                                    | Responsibilities                                                                                                                      |
+| ----------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Maintainer**                | [Enrico Lionello](https://github.com/enri3l), `monte3l` organization owner | Reviews and merges pull requests, triages issues, decides on design and releases                                                      |
+| **Second owner and reviewer** | [giulmonte](https://github.com/giulmonte), `monte3l` organization owner    | Code owner: approves the maintainer's pull requests, since the ruleset needs an approval from someone other than the author           |
+| **Security contact**          | Both owners                                                                | Receives reports through [private vulnerability reporting](../SECURITY.md#reporting-a-vulnerability) and follows its response process |
+| **Contributor**               | Anyone who opens an issue or a pull request                                | Follows [`CONTRIBUTING.md`](../CONTRIBUTING.md). Has no merge or release authority                                                    |
 
 The two organization owners are the only people with access to sensitive
 resources: the repository settings and `main` ruleset, the release GitHub App
-credentials, the organization-level Cloudflare token for the docs site and the
+credentials, the `docs-cloudflare` environment's Cloudflare token and the
 organization-level `GITLEAKS_LICENSE`. The full list of those credentials is in
 [`SECURITY.md`](../SECURITY.md#secrets-and-credentials). There is no other
 collaborator. This list is updated in the same pull request that changes who
@@ -83,10 +88,11 @@ on three things:
 
 ## Bus factor
 
-Today the bus factor is **2 for access and 1 for direction**, stated plainly.
-Both owners can review, merge and release, and both have written most of the
-history. One maintainer sets the direction and has the final say. Growing past
-that is on the [roadmap](ROADMAP.md).
+Today the bus factor is **2 for access and 1 for authoring and direction**,
+stated plainly. Both owners can review, merge and release, but as of 2026-12-02
+Enrico Lionello has written every commit made by a person, and one maintainer
+sets the direction and has the final say. Growing past that, with the second
+owner also writing changes, is on the [roadmap](ROADMAP.md).
 
 ## Gold-level criteria this project does not meet
 
@@ -98,6 +104,15 @@ whose only contributors belong to one organization. Each is recorded as
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `bus_factor`                | It needs two or more people able to run the project and direct it. Direction rests with one maintainer today                                                                   |
 | `contributors_unassociated` | It needs two significant contributors who are not affiliated with the same organization. Both people with access belong to `monte3l`, so it needs contributors from outside it |
-| `two_person_review`         | It counts the share of recent changes reviewed by someone other than the author. Review is required on every change now, but the project is new and the share has to build up  |
+
+`two_person_review` is **Met**, counted by pull request. The `main` ruleset
+requires an approval from someone other than the author, with no bypass, and as
+of 2026-12-02 all 137 merged pull requests carry one. giulmonte approved all 92
+that enri3l wrote. An App opened the other 45: giulmonte approved 16 of them
+(two with enri3l) and enri3l alone approved 29. The rule's wording is met for
+all 137, but an App pull request that enri3l approves for their own release has
+no second human reviewer in effect. Counting only the pull requests a second
+person approved, the share is 108 of 137 (79%), still above the 50% the
+criterion asks for.
 
 This is why the Silver badge, not Gold, is the target.
