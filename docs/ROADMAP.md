@@ -35,7 +35,7 @@ file and any topics it needs.
   `.bestpractices.json` are refreshed with each release so they stay true of the
   repository. Gold is not the goal: see
   [Governance](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet) for
-  what it needs and why it is out of reach.
+  what it needs and why it is out of reach. (tracker: M3L-91)
 
 ## Known limits
 
@@ -51,23 +51,26 @@ symlinks and case folding. The ones the roadmap adds:
   [`evals/README.md`](../evals/README.md)). They would become evals if those
   three capabilities arrive. An upstream request for them is optional and not
   filed. Whether the eval docs support them is under [Unverified](#unverified).
+  (tracker: M3L-92)
 - **The evidence log is never rotated.** It grows by about 5 MiB a year of heavy
   use, and only the last 2 MiB is read. That is accepted for 2.x, and no size
   trigger is set. Add one if a report shows it matters. A compaction step that
   keeps the last events, run under the state lock, is the likely shape.
+  (tracker: M3L-93)
 - **A broken install shows the learner nothing.** A broken install or an
   unwritable data directory only shows in Claude Code's verbose output. A
   `doctor` command that checks the install could surface it. It is considered
-  and not planned for 2.x.
+  and not planned for 2.x. (tracker: M3L-94)
 - **Few people can run the project.** See [Governance](GOVERNANCE.md#bus-factor).
   It needs contributors from outside the organization. There is no committed
-  timeline.
+  timeline. (tracker: M3L-95)
 - **Exam practice has no human review.** The questions and answer keys are written
   by the model, and a wrong key is caught only when a learner disputes it, which
   then needs `exam-void`. A reviewed question bank is not planned.
+  (tracker: M3L-96)
 - **Exam readiness is unvalidated.** Its weights, decay and thresholds are this
   project's own and were never compared with real exam outcomes, so it is
-  labelled a practice indicator and never a prediction.
+  labelled a practice indicator and never a prediction. (tracker: M3L-97)
 
 ## Unverified
 
