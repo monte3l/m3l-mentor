@@ -35,7 +35,7 @@ file and any topics it needs.
   `.bestpractices.json` are refreshed with each release so they stay true of the
   repository. Gold is not the goal: see
   [Governance](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet) for
-  what it needs and why it is out of reach. (tracker: M3L-91)
+  what it needs and why it is out of reach. (ongoing: true)
 
 ## Known limits
 
