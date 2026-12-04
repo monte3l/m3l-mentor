@@ -360,5 +360,9 @@
   "warnings_justification": "The TypeScript compiler runs with `strict: true`, and ESLint with the typed recommended rules, on every `pnpm verify` and in CI.",
   "warnings_status": "Met",
   "warnings_strict_justification": "TypeScript runs with strict, exactOptionalPropertyTypes, noUncheckedIndexedAccess, noImplicitReturns and noImplicitOverride, ESLint uses the typed recommended rules, and unused disable directives are errors. CI fails on any error.",
-  "warnings_strict_status": "Met"
+  "warnings_strict_status": "Met",
+  "hardened_site_status": "Met",
+  "hardened_site_justification": "Found all required security hardening headers.",
+  "security_review_status": "Met",
+  "security_review_justification": "https://github.com/monte3l/m3l-mentor/blob/main/docs/assurance-case.md. [osps_sa_03_01]"
 }
