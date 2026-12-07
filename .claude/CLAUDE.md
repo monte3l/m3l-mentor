@@ -41,11 +41,10 @@ locally.
 harness-injected `Claude-*` trailers). Add a `Co-Authored-By:` trailer when Claude
 authored or substantially assisted a commit — see `.claude/skills/writing-commits/`.
 
-Branch off `main` as `feat/<slug>` / `fix/<slug>`, never work directly on
-`main` — `guard-branch-isolation.mjs` blocks `src/**`/`tests/**` writes
+Work in a worktree off a freshly fetched `origin/main`, on a `feat/<slug>` or
+`fix/<slug>` branch, never on `main` — `guard-branch-isolation.mjs` blocks `src/**`/`tests/**` writes
 while `HEAD` is `main`, and `guard-shared-checkout.mjs` blocks any edit,
-`git commit` or new branch in the main checkout itself, so work happens in a
-worktree off `origin/main`. Land any `src/`/`tests/` change via PR. Run
+`git commit` or new branch in the main checkout itself. Land any `src/`/`tests/` change via PR. Run
 `.claude/skills/starting-work/` before beginning change-work if you haven't
 already settled the branch and PR decision.
 
@@ -53,9 +52,11 @@ Never `git push --force` a shared branch.
 
 ## Architecture & Decisions
 
-`src/index.ts` is the current entry point (`main` in `package.json`; there
-is no public `exports` map, since the plugin is not published to npm). By convention, anything under `src/internal/` (if you create
-it) is private and is not re-exported from the entry point; no lint rule
+There is no library entry point (`package.json` has no `main` or `exports`;
+the plugin is not published to npm). Node runs the TypeScript directly:
+`hooks/hooks.json` points each hook event at a `src/hooks/entry-*.ts` file,
+and the skills call the state CLI, `src/cli/mentor-state.ts`. Shared code
+lives in `src/internal/`, which no entry file re-exports; no lint rule
 enforces this, so review for it.
 
 ## Agent Operating Model
@@ -87,64 +88,14 @@ Skills, each in `.claude/skills/<name>/`:
 - `typescript-guidance` / `harness-guidance` — live refresh sweeps (see Freshness).
 - `reviewing-dependabot-prs` / `triaging-scan-alerts` / `watching-pr-checks` — gh-CLI GitHub ops.
 
-**The guard also screens `Bash`, but only conservatively.** The same hook
-blocks a `Bash` command that visibly writes into `src/` or `tests/` (redirects,
-`tee`, `sed -i`, `cp`/`mv` into them, an interpreter snippet that writes there,
-a copy, move or removal of a parent of `src/` such as `rm -rf .`) unless the caller is
-`test-author` or `code-implementer`. It cannot catch an indirect write (a
-script from a project file, an `eval`, a computed path, a build step, a
-formatter or fixer, `git rm`/`git mv`, `tar`/`curl -o`), so hub-and-spoke is a
-convention backed by a guard that raises the bar, not a proof. To override it
-deliberately, run the command yourself with the `!` prefix at the Claude Code
-prompt, or edit the hook's registration in `.claude/settings.json`.
-
-**Managed settings and mods can silently disable the guards.** A managed
-deployment (`managed-settings.json`, MDM, a console policy) outranks every file
-here, and `allowManagedHooksOnly` runs only managed hooks. An installed mod
-that handles `tool.check` can approve a call a project `PreToolUse` hook
-blocked, unless managed settings or a Team or Enterprise `/login` is in use. Nothing in the repo can detect
-either: on a machine you don't control, check `/status` ("Setting sources") and
-`/plugin` before trusting `guard-hub-src-writes.mjs` and
-`guard-branch-isolation.mjs`. Detail and sources:
+**The guards raise the bar; they are not a proof.** The hub guard also
+screens `Bash`, but only for visible writes into `src/` or `tests/`. Managed
+settings or an installed mod can turn the guards off without a trace, seven
+guards fail closed (`onFailure: "block"`), and an auto, `acceptEdits` or
+`bypassPermissions` session overrides a spoke's `permissionMode`, so the
+hooks, not `permissionMode`, bound a spoke. Limits, the deny list, the
+`agent_id` rule and how to override a guard deliberately are in
 `.claude/rules/agent-dispatch.md`.
-
-**The guard keys on `agent_id` as well as `agent_type`.** A call counts as a
-writer spoke only with both present, so one carrying `agent_type` alone is
-treated as the hub and blocked, as is a fork subagent unless its payload
-reports a writer `agent_type` with an `agent_id` (details and versions in
-`.claude/rules/agent-dispatch.md`). An in-process
-agent-teams teammate has a documented `agent_id`, so one built from a writer
-definition that reports that `agent_type` would pass.
-
-**Seven guards block when they fail, and a secrets deny rule ships in
-`settings.json`.** `guard-secret-writes`, `guard-hub-src-writes`,
-`guard-branch-isolation`, `guard-protected-paths`, `guard-shared-checkout`,
-`guard-git-push-signed` and `guard-double-background` carry
-`"onFailure": "block"` (Claude Code 2.1.295 or later): a hook that cannot
-start, times out, exits with any code other than 0 or 2, or prints invalid
-JSON blocks the call instead of letting it through. The three org starters
-(`guard-secret-writes`, `guard-git-push-signed`, `guard-double-background`)
-also exit 2 on a payload they cannot read as a JSON object; the other guards
-handle bad input themselves and exit 0 on purpose. Because
-`guard-hub-src-writes` is also on `Bash`, a missing `node` blocks every `Bash`
-call until fixed (run the command with the `!` prefix to get past it). The
-style guards (`guard-ts-extension`, `guard-no-commonjs`) stay fail-open on
-purpose. `guard-git-push-signed` lets a push through when it cannot work out
-the outgoing range, because the remote's signed-commit rule is the
-authoritative layer.
-`permissions.deny` blocks reading `.env`, `.env.*`, `secrets/`,
-`credentials.json` and `secrets.yaml` (which also covers `cat`, `head` and
-`tail` on them in `Bash`) and editing `pnpm-lock.yaml`, `package-lock.json`,
-`yarn.lock` and the repository's `.git/` directory. It does not cover `grep -r`,
-a script that opens the file itself, a subprocess such as `pnpm install`
-rewriting the lock file, or a linked worktree, where `.git` is a file.
-
-**A spoke's `permissionMode` can be overridden.** A session in auto,
-`acceptEdits` or `bypassPermissions` mode overrides a spoke's `permissionMode`
-(the field takes effect only when the main session is in `default` or
-`dontAsk`; in `plan` a spoke stays in plan mode), so the hooks, not
-`permissionMode`, bound a spoke. A subagent can spawn subagents three layers
-deep by default; `disallowedTools: Agent` on every spoke keeps the roster flat.
 
 Full dispatch-sizing and recovery guidance: `.claude/rules/agent-dispatch.md`
 (auto-loads when editing `.claude/skills/**` or `.claude/agents/**`).
