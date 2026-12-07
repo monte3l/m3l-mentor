@@ -257,7 +257,7 @@
   "osps_vm_03_01_status": "Met",
   "osps_vm_04_01_justification": "https://github.com/monte3l/m3l-mentor/blob/main/SECURITY.md#published-vulnerability-data publishes an advisory for every confirmed vulnerability. None has been published so far.",
   "osps_vm_04_01_status": "Met",
-  "osps_vm_04_02_justification": "https://github.com/monte3l/m3l-mentor/blob/main/docs/m3l-mentor.openvex.json is the project's OpenVEX document. It records GHSA-fc5q-39xc-vjpf (picomatch, no patched version) as not affected, with the reason: it is a development-only dependency that nothing the plugin ships loads.",
+  "osps_vm_04_02_justification": "https://github.com/monte3l/m3l-mentor/blob/main/docs/m3l-mentor.openvex.json is the project's OpenVEX document. It records a published vulnerability in a component the plugin does not ship or use as not affected, with the reason. It holds no statement today.",
   "osps_vm_04_02_status": "Met",
   "osps_vm_05_01_justification": "https://github.com/monte3l/m3l-claude-mentor/blob/main/.github/workflows/dependency-review.yml fails a pull request on a high-severity vulnerability, and Dependabot (https://github.com/monte3l/m3l-claude-mentor/blob/main/.github/dependabot.yml) proposes updates. A security advisory it cannot resolve is fixed with a pnpm override, as with minimatch. [dependency_monitoring]",
   "osps_vm_05_01_status": "Met",
