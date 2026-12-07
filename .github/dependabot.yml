@@ -16,6 +16,9 @@ updates:
       prefix: "ci"
     labels:
       - "dependencies"
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
 
   # tools/ci/ pins the Claude Code version ci.yml's plugin lane installs. A
   # bump can change what `claude plugin validate --strict` reports, so it
@@ -30,6 +33,9 @@ updates:
       default-days: 1
     labels:
       - dependencies
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
 
   # tools/deploy/ pins the wrangler version docs.yml deploys with. A bump
   # can change how the site is published, so it arrives as a reviewed PR with a
@@ -44,3 +50,6 @@ updates:
       default-days: 1
     labels:
       - dependencies
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
