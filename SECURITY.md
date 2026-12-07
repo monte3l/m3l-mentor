@@ -62,8 +62,9 @@ its Security tab. None has been published so far.
 A published vulnerability in a component the plugin does not ship or use is
 recorded as not affected in an [OpenVEX](https://openvex.dev) document,
 [`docs/m3l-mentor.openvex.json`](docs/m3l-mentor.openvex.json),
-with the reason. It holds one statement today: `picomatch`, a development-only
-dependency with no patched version.
+with the reason. It holds no statement today. The one it held, for
+GHSA-fc5q-39xc-vjpf in `picomatch`, was removed after GitHub withdrew that
+advisory on 2026-11-18.
 
 ## Dependency and code-scanning findings
 
@@ -211,4 +212,4 @@ defects. Do not "fix" the first one into a standing bypass.
 | Branch-Protection | 8     | The top tier asks for two approvals. The organization has two members, so a PR has one reviewer who is not its author, and requiring two would block every merge unless a standing bypass existed. The `main` ruleset has no bypass actor on purpose                                                                                                                   |
 | Maintained        | 0     | Scorecard scores any repository under 90 days old as 0. This one was created on 2026-11-04, so it resolves itself in early February 2027                                                                                                                                                                                                                               |
 | Fuzzing           | 0     | Not applicable. The inputs are JSON that Claude Code passes to the hooks on stdin, command-line arguments, the plugin's own local state files, and an export bundle the learner chooses to import. None comes from a network or an untrusted binary, and the parsers validate their input and reject or ignore what does not fit. Nothing is exposed to a remote party |
-| Vulnerabilities   | 9     | GHSA-fc5q-39xc-vjpf, a ReDoS in `picomatch` 4.0.7 and earlier with no patched release yet. It reaches the repository only as a development dependency of ESLint and Vitest globbing, never in the shipped plugin, and nothing runs it on input from outside. Dependabot raises the update once a fix is published                                                      |
+| Vulnerabilities   | 9     | GHSA-fc5q-39xc-vjpf, the `picomatch` ReDoS behind this score, was withdrawn by GitHub on 2026-11-18, so the finding no longer applies. The score has not been re-read since: it should return to 10 on the next weekly Scorecard run, and this row goes once it does                                                                                                   |
