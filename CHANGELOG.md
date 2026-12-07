@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.0](https://github.com/monte3l/m3l-mentor/compare/m3l-mentor--v2.1.3...m3l-mentor--v2.2.0) (2026-12-07)
+
+
+### Features
+
+* run on Node 22.18+ and test on the Maintenance LTS lines ([d7419b6](https://github.com/monte3l/m3l-mentor/commit/d7419b6fee1bb68c2f5ad5c8edbd1d716ecf885f))
+* run on Node 22.18+ and test on the Maintenance LTS lines ([b8109bb](https://github.com/monte3l/m3l-mentor/commit/b8109bbbba80134a5df8f5492eefbe63d4624c51))
+
 ## [2.1.3](https://github.com/monte3l/m3l-mentor/compare/m3l-mentor--v2.1.2...m3l-mentor--v2.1.3) (2026-11-30)
 
 
