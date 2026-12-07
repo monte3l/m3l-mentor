@@ -25,6 +25,7 @@ design/README.md
 .claude/hooks/guard-shared-checkout.mjs
 .claude/hooks/lib/signed-range.mjs
 tools/ci/check-plugin-metadata.mjs
+.claude/skills/working-tracker-items/SKILL.md
 
 # Shipped by the harness-extras pack, not the baseline. Prettier ignores a path
 # that does not exist, so this costs nothing when the pack is not installed.
