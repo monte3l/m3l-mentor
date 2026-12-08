@@ -100,10 +100,10 @@ Some OpenSSF Best Practices Gold criteria cannot be met honestly by a project
 whose only contributors belong to one organization. Each is recorded as
 **Unmet** in `.bestpractices.json` when it is not met.
 
-| Criterion                   | Why it stays unmet                                                                                                                                                             |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `bus_factor`                | It needs two or more people able to run the project and direct it. Direction rests with one maintainer today                                                                   |
-| `contributors_unassociated` | It needs two significant contributors who are not affiliated with the same organization. Both people with access belong to `monte3l`, so it needs contributors from outside it |
+| Criterion                   | Why it stays unmet                                                                                                                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `bus_factor`                | It needs two or more people able to run the project and direct it. Direction rests with one maintainer today                                                                                     |
+| `contributors_unassociated` | It needs two significant contributors who are not affiliated with the same organization. Both people with access belong to `monte3l`, which stays at two members, so it is not expected to close |
 
 `two_person_review` is **Met**, counted by pull request. The `main` ruleset
 requires an approval from someone other than the author, with no bypass, and as

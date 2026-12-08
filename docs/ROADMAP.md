@@ -62,8 +62,9 @@ symlinks and case folding. The ones the roadmap adds:
   `doctor` command that checks the install could surface it. It is considered
   and not planned for 2.x. (tracker: M3L-94)
 - **Few people can run the project.** See [Governance](GOVERNANCE.md#bus-factor).
-  It needs contributors from outside the organization. There is no committed
-  timeline. (tracker: M3L-95)
+  The organization has two members and will stay at two, so no outside
+  contributor is planned. Growing past a bus factor of 1 for authoring means
+  the second owner also writing changes.
 - **Exam practice has no human review.** The questions and answer keys are written
   by the model, and a wrong key is caught only when a learner disputes it, which
   then needs `exam-void`. A reviewed question bank is not planned.
