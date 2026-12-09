@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "kind": "m3l-groundwork/lock",
-  "baseVersion": "1.6.1",
+  "baseVersion": "1.7.0",
   "origin": "fresh",
   "tokens": {
     "PROJECT_NAME": "m3l-mentor",
     "YEAR": "2026"
   },
-  "via": "fresh",
+  "via": "update",
   "updatedAt": "2026-11-29T14:45:04.994Z",
   "skip": [
     ".claude/hooks/guard-js-extension.mjs",
@@ -123,13 +123,13 @@
     {
       "path": ".claude/hooks/guard-secret-writes.mjs",
       "source": "core",
-      "baseSha256": "8137b9cc41044165e568573dbc6e2fc66f1c535a32434e1c554cba7e78dee91a",
+      "baseSha256": "eead0949ba923e699d17ce316e3fee361e3a5d37b0c1ec650655086e6d21295a",
       "status": "installed"
     },
     {
       "path": ".claude/hooks/guard-shell-portability.mjs",
       "source": "pack:harness-extras",
-      "baseSha256": "6c4a36a1aee9dae1353de86de116e346ae265d8249c0373c75951d124668bc63",
+      "baseSha256": "2f02ac1711681f9c7f1f79d8686c24f51f12ba12a55361d2031e30639ca650d7",
       "status": "installed"
     },
     {
@@ -153,13 +153,13 @@
     {
       "path": ".claude/hooks/statusline-layout.mjs",
       "source": "pack:statusline",
-      "baseSha256": "709ca53a70fc79124f719e7eff864d700fa45543b2f1edb2b70a16fbdf2f95dc",
+      "baseSha256": "700c9e5056e820392004e806089659fe2441228ec6cbaad6e756a61de238229b",
       "status": "installed"
     },
     {
       "path": ".claude/hooks/statusline.mjs",
       "source": "pack:statusline",
-      "baseSha256": "ea6f4af769a46aece0c3881c3ca9031246590bcae6a7e8c9764a56264eb4765b",
+      "baseSha256": "a2f979cde53056b484fa82e116a628660b26de3a18cb0575b30cff527c3e3f5e",
       "status": "installed"
     },
     {
@@ -171,7 +171,7 @@
     {
       "path": ".claude/rules/agent-dispatch.md",
       "source": "core",
-      "baseSha256": "769273c2da230cef73bec94fa33ad7192a6b31a908a7e15aeebb4d3a8dd4f100",
+      "baseSha256": "b2cd24661ce31b9a59cbf875ad41ec328f268836e5ce9524ea0e5595cc6a5a3c",
       "status": "installed"
     },
     {
@@ -219,7 +219,7 @@
     {
       "path": ".claude/skills/customize/domain-map.ts",
       "source": "skill",
-      "baseSha256": "ba76945b1245cbc5648ea759a63a816fc64f8dd48eca11e0e6fd7535411b48e0",
+      "baseSha256": "60b3bbc10369c267338c3f06a7aebc11eb3d751b89b0c0a838d4b66b224f2f31",
       "status": "installed"
     },
     {
@@ -237,7 +237,7 @@
     {
       "path": ".claude/skills/customize/pack-map.ts",
       "source": "skill",
-      "baseSha256": "e9fa45d46356e6583e222fdc0a6a25e5a9642ff4e2e166a8ad91517962826e4e",
+      "baseSha256": "58f21e636f54f65e7d7730f0de65385aa81cc1946b065802a87413cf7ae86136",
       "status": "installed"
     },
     {
@@ -261,7 +261,7 @@
     {
       "path": ".claude/skills/customize/update.md",
       "source": "skill",
-      "baseSha256": "f5e65cfc3db15a78ff63d5d90dfa1d0ae1e6a1958dabfd62abb624638316b696",
+      "baseSha256": "c93346f2af31a576617fe80529f58591d61c25daf206bda5acd1afb7109cb298",
       "status": "installed"
     },
     {
@@ -309,13 +309,13 @@
     {
       "path": ".claude/skills/subagent-rows/hooks/register.mjs",
       "source": "pack:statusline",
-      "baseSha256": "361c16eb8541ed0ced5806d0f62a5381139214740f80f760198140ef2a510943",
+      "baseSha256": "ca26f7c890e5a57ef95fa8ff5236d982e9660bcbe5473e4b621de73be10f024e",
       "status": "installed"
     },
     {
       "path": ".claude/skills/subagent-rows/hooks/row-format.mjs",
       "source": "pack:statusline",
-      "baseSha256": "b1bac6187cacd8dfd52037d51d4f3ee8352c968bf20117b952e84beb77a032c4",
+      "baseSha256": "592163ab0648b9bb1ade0e407015ce3cfb3dccbeabacf46f5c8e2ce65f3bc15e",
       "status": "installed"
     },
     {
@@ -381,19 +381,25 @@
     {
       "path": ".github/workflows/ci.yml",
       "source": "core",
-      "baseSha256": "2bef1ffa09a81065e15ee0962a3eb16020ae4163fa06db8386c5dfd419c79979",
+      "baseSha256": "bd65c8b6d2eb6547e6ece75aa7dc436889da6372eb6faf7d0c81a9008422baa1",
       "status": "installed"
     },
     {
       "path": ".github/workflows/dependency-review.yml",
       "source": "core",
-      "baseSha256": "7d5db4b6f7056ed45f9cb2e93c058dc9fdd9ecbedb5a11e2eb831f43c3765766",
+      "baseSha256": "470b1c350001a4ed55394b1a5b4bdd3f460d6d218b4d1e690e2f2572308a0fae",
       "status": "installed"
     },
     {
       "path": ".github/workflows/gitleaks.yml",
       "source": "pack:supply-chain",
       "baseSha256": "ff0cd1e188407ec804173d835c75e2633f87d2ef7127a8a49c1eb8b724852110",
+      "status": "installed"
+    },
+    {
+      "path": ".github/workflows/osv-scanner.yml",
+      "source": "pack:supply-chain",
+      "baseSha256": "0d2d358d0c99d04cb9c4d11729a9ca22057d80450a4a2786737b9cb0453c4d16",
       "status": "installed"
     },
     {
@@ -405,7 +411,7 @@
     {
       "path": ".github/workflows/security-audit.yml",
       "source": "core",
-      "baseSha256": "1b4b2b4cf638530f2c30ff7d0953bdb3a0a259efc285d2816146b0d4c48c0d0b",
+      "baseSha256": "52c6cd933c5e91d13dd2765b395dc9cefd158e5335aa961d521b7bcbc85be56a",
       "status": "installed"
     },
     {
@@ -585,7 +591,7 @@
     {
       "path": "eslint.config.js",
       "source": "core",
-      "baseSha256": "7e292910b427ef2c98a646972d7d9f798cc47b7cf6219197ce4d1417735855d1",
+      "baseSha256": "6a78ca33269b7c044b84b8e6f1d75de2a7b35c5a9b5cd7a73ba8d3bb2d4c8ed9",
       "status": "installed"
     },
     {
@@ -609,7 +615,7 @@
     {
       "path": "pnpm-workspace.yaml",
       "source": "core",
-      "baseSha256": "63b250ec6d14fd532e789c9104bda320acae23fbab305dac9aa3e71ce3d4591d",
+      "baseSha256": "e43d5a6946f102c4c5c7170e79f0ebd5f22a006579b1f54f79488767a975b4f1",
       "status": "installed"
     },
     {
@@ -622,6 +628,12 @@
       "path": "tests/index.test.ts",
       "source": "core",
       "baseSha256": "3c28f9dbd6162cd61ec886a6a006d3269a20d576054a920d352c2f6fc4bd5590",
+      "status": "installed"
+    },
+    {
+      "path": "tools/ci/vitest-summary.mjs",
+      "source": "core",
+      "baseSha256": "9e8d33506647906c33d7af9a9ba6d0220598df211d3c55a3450bbc89cda33083",
       "status": "installed"
     },
     {
@@ -645,7 +657,7 @@
     {
       "path": "vitest.config.ts",
       "source": "core",
-      "baseSha256": "c9e1d9594a0b97676980362718bdb0f21c875111eda66da426fdd12c91a515a6",
+      "baseSha256": "446577ed38ff0d782f86293445a86812fba0000008918b508fc8f8f99de30b03",
       "status": "installed"
     }
   ]

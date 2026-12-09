@@ -29,9 +29,9 @@
     },
     {
       "name": "harness-extras",
-      "installedAt": "2026-11-29T14:45:04.994Z",
-      "via": "fresh",
-      "cliVersion": "1.6.1",
+      "installedAt": "2026-12-09T18:08:01.715Z",
+      "via": "update",
+      "cliVersion": "1.7.0",
       "manifestSha256": "ce048f26460171060228e0af4bb87ee849c1e11cf47671f93b684eeea5baee9b",
       "files": [
         {
@@ -40,7 +40,7 @@
         },
         {
           "path": ".claude/hooks/guard-shell-portability.mjs",
-          "sha256": "6c4a36a1aee9dae1353de86de116e346ae265d8249c0373c75951d124668bc63"
+          "sha256": "2f02ac1711681f9c7f1f79d8686c24f51f12ba12a55361d2031e30639ca650d7"
         },
         {
           "path": ".claude/hooks/reinject-compact-handoff.mjs",
@@ -83,18 +83,18 @@
     },
     {
       "name": "statusline",
-      "installedAt": "2026-11-29T14:45:04.994Z",
-      "via": "fresh",
-      "cliVersion": "1.6.1",
+      "installedAt": "2026-12-09T18:08:01.715Z",
+      "via": "update",
+      "cliVersion": "1.7.0",
       "manifestSha256": "9da65ce480ff3aa7914b13167e6fa81e811c08ffbc1ab538f447560a50aa0bcd",
       "files": [
         {
           "path": ".claude/hooks/statusline-layout.mjs",
-          "sha256": "709ca53a70fc79124f719e7eff864d700fa45543b2f1edb2b70a16fbdf2f95dc"
+          "sha256": "700c9e5056e820392004e806089659fe2441228ec6cbaad6e756a61de238229b"
         },
         {
           "path": ".claude/hooks/statusline.mjs",
-          "sha256": "ea6f4af769a46aece0c3881c3ca9031246590bcae6a7e8c9764a56264eb4765b"
+          "sha256": "a2f979cde53056b484fa82e116a628660b26de3a18cb0575b30cff527c3e3f5e"
         },
         {
           "path": ".claude/skills/subagent-rows/.claude-plugin/plugin.json",
@@ -106,11 +106,11 @@
         },
         {
           "path": ".claude/skills/subagent-rows/hooks/register.mjs",
-          "sha256": "361c16eb8541ed0ced5806d0f62a5381139214740f80f760198140ef2a510943"
+          "sha256": "ca26f7c890e5a57ef95fa8ff5236d982e9660bcbe5473e4b621de73be10f024e"
         },
         {
           "path": ".claude/skills/subagent-rows/hooks/row-format.mjs",
-          "sha256": "b1bac6187cacd8dfd52037d51d4f3ee8352c968bf20117b952e84beb77a032c4"
+          "sha256": "592163ab0648b9bb1ade0e407015ce3cfb3dccbeabacf46f5c8e2ce65f3bc15e"
         }
       ],
       "wiring": {
@@ -123,10 +123,10 @@
     },
     {
       "name": "supply-chain",
-      "installedAt": "2026-11-29T14:45:04.994Z",
-      "via": "fresh",
-      "cliVersion": "1.6.1",
-      "manifestSha256": "9becf38f28cd915a9ccea30c8faed6cdf829553fb89a9abd3e35c53637fc5412",
+      "installedAt": "2026-12-09T18:08:01.715Z",
+      "via": "update",
+      "cliVersion": "1.7.0",
+      "manifestSha256": "02a17fbff9871b703df156a307648c02d60338fad3183fc2f23154032fbe0eb0",
       "files": [
         {
           "path": ".github/workflows/gitleaks.yml",
@@ -139,6 +139,10 @@
         {
           "path": ".gitleaks.toml",
           "sha256": "27630a96d6c55755cc37620f3933d5cab94b1eb78a726a32e11212972525d76e"
+        },
+        {
+          "path": ".github/workflows/osv-scanner.yml",
+          "sha256": "0d2d358d0c99d04cb9c4d11729a9ca22057d80450a4a2786737b9cb0453c4d16"
         }
       ],
       "wiring": {
