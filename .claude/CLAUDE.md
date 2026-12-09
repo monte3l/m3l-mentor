@@ -90,7 +90,7 @@ Skills, each in `.claude/skills/<name>/`:
 
 **The guards raise the bar; they are not a proof.** The hub guard also
 screens `Bash`, but only for visible writes into `src/` or `tests/`. Managed
-settings or an installed mod can turn the guards off without a trace, seven
+settings or an installed mod can turn the guards off without a trace, nine
 guards fail closed (`onFailure: "block"`), and an auto, `acceptEdits` or
 `bypassPermissions` session overrides a spoke's `permissionMode`, so the
 hooks, not `permissionMode`, bound a spoke. Limits, the deny list, the
@@ -113,7 +113,8 @@ Path-scoped rules auto-load on matching files:
 
 Never log secrets, tokens, or caller data. Validate external input at the
 public API boundary. `.claude/hooks/guard-secret-writes.mjs` blocks writing
-a real secret to disk at edit time; keep it that way rather than relying on
+a real secret to disk at edit time, and screens `Bash` commands for a dotenv
+write or a token literal; keep it that way rather than relying on
 CI to catch it after the fact.
 
 ## Definition of Done
@@ -142,7 +143,8 @@ guard that imports it.
 (`require`, `module.exports`, `__dirname`, `__filename`), a relative import
 without the `.ts` extension, a hand-edit to `dist/` or `coverage/`, a
 write to `src/`/`tests/` while on `main`, a real secret written to disk,
-an unsigned `git push` when `commit.gpgsign` is on, and a `run_in_background`
+a `git commit` without a DCO sign-off (`-s`, `require-signoff.sh`), an
+unsigned `git push` when `commit.gpgsign` is on, and a `run_in_background`
 Bash call stacked with a shell-level detach construct.
 
 **No automated guard — need conscious care:** no `any` in the public API;
