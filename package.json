@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "A Claude Code plugin that mentors you on Claude and Claude Code, adapting to your mastery level",
-  "packageManager": "pnpm@12.8.1",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": ">=22.18.0"
   },
