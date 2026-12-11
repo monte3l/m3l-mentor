@@ -131,8 +131,10 @@ The architecture is in [Architecture](architecture.md).
   case-insensitive, and it does not fold Unicode normalisation forms. Resolving a
   path on a hung network mount can block until the hook times out, which fails
   safe because nothing is recorded.
-- **A plugin cannot ship permission rules.** The learner chooses the allow rules
-  in the README, and the broad one also covers the delete and import commands.
+- **The plugin cannot set permission rules.** The Claude Code docs list what a
+  plugin can carry, and permission rules are not among them
+  ([Plugin security](https://code.claude.com/docs/en/plugins/security#understand-what-a-plugin-can-do),
+  read 2026-12-11). The learner chooses the allow rules in the README, and the broad one also covers the delete and import commands.
   Each skill's `allowed-tools` names only the CLI subcommands its body runs, and
   only `profile` includes export, import and delete, behind its confirmation.
 - **The accepted CI install script.** See [`SECURITY.md`](../SECURITY.md#accepted-ci-install-script).

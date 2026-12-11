@@ -74,8 +74,8 @@ is part of the public contract.
 **Interface 6: the agents and the network.** `docs-researcher` has only the web
 fetch tool and is told to read pages on `code.claude.com`, `platform.claude.com`,
 `modelcontextprotocol.io` and `www.anthropic.com/engineering`. The first fetch of a
-domain asks the learner for permission, because a plugin cannot ship permission
-rules. This is the only network use in the plugin.
+domain asks the learner for permission, because permission rules are not among
+what a plugin can carry ([Plugin security](https://code.claude.com/docs/en/plugins/security#understand-what-a-plugin-can-do)). This is the only network use in the plugin.
 
 **Interface 7: distribution.** The plugin is installed from the
 `monte3l/m3l-plugins` catalog, which pins a release tag and commit over HTTPS.

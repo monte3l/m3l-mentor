@@ -222,8 +222,11 @@ before):
 ```
 
 The `docs-researcher` agent fetches pages with Claude Code's web fetch tool.
-A plugin cannot ship permission rules, so the first lookup asks you to allow
-the docs domain. Choose "don't ask again for this domain" or add the rule
+Permission rules are yours to set: the Claude Code docs list what a plugin can
+carry (hooks, monitors, mods, MCP and LSP servers, executables, skills, commands
+and agents), and permission rules are not among them
+([Plugin security](https://code.claude.com/docs/en/plugins/security#understand-what-a-plugin-can-do),
+read 2026-12-11). So the first lookup asks you to allow the docs domain. Choose "don't ask again for this domain" or add the rule
 yourself. The Claude Code docs are enough for `teach`, `ask` and `whats-new`.
 The `exam` skill also reads the Claude API docs, the Model Context Protocol
 docs and Anthropic's engineering posts, so allow these as well if you use it:
@@ -248,13 +251,19 @@ ever asks to fetch some other domain, deny it.
 
 ## Requirements
 
-- **Claude Code 2.1.207 or newer.** Plugin options (`userConfig`) arrived in
-  2.1.83 and the hook exec form (`command` plus `args`) in 2.1.139, but the
-  hooks read the two settings through `CLAUDE_PLUGIN_OPTION_*`, and 2.1.207 is
-  the first release whose changelog documents that variable. Source: the Claude
-  Code [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md),
-  read 2026-11-25. Only 2.1.327 was run live; the releases in between rest on
-  the changelog alone. `claude plugin eval` needs 2.1.269 or newer.
+- **Claude Code 2.1.323 or newer.** `plugin.json` declares
+  `"engines": { "claude-code": ">=2.1.323" }`, and 2.1.323 is the first version
+  that reads that field. Versions 2.0.15 to 2.1.75 reject a manifest that has
+  it, so the plugin does not load there. The docs do not say what 2.1.76 to
+  2.1.322 do with the field, so those versions are unsupported but may not be
+  stopped. Source: the [plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference#fields),
+  read 2026-12-11. The hooks alone would need 2.1.207: they read the two
+  settings through `CLAUDE_PLUGIN_OPTION_*`, and 2.1.207 is the first release
+  whose [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+  documents that variable (read 2026-11-25). Tested range as of 2026-12-11: the
+  seven manual checks ran on 2.1.327 (2026-11-19) and the eval suite last ran
+  on 2.1.337 (2026-12-07). Every other release from 2.1.323 on rests on the
+  changelog and the docs alone. `claude plugin eval` needs 2.1.269 or newer.
 - **Node 22.18 or newer** on your `PATH`, because the hooks and the CLI run as
   `node src/...ts`. Node removes the types itself, so nothing is built. That
   works with no flag from Node 22.18 (the first 22 release that does). Node
