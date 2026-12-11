@@ -119,7 +119,8 @@ The architecture is in [Architecture](architecture.md).
   ignore older history. Disk use is negligible.
 - **A broken install or an unwritable data directory is invisible to the
   learner.** A hook then prints one stderr line per event and exits 0. Claude
-  Code shows that only in verbose output, and nothing else tells the learner.
+  Code shows that stderr only in its debug log (`claude --debug`), and nothing
+  else tells the learner.
 - **Heuristics.** Topic matching and prompt-signal detection are keyword based,
   so a tip can be off-topic or a signal missed. Neither can write more than a
   feature name.
