@@ -1,4 +1,10 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import {
   afterEach,
@@ -192,6 +198,44 @@ describe("PostToolUse entry", () => {
     expect(r.status).toBe(0);
     const { events } = await readEvidence(sb.dir, { maxEvents: 500 });
     expect(events).toHaveLength(0);
+  });
+
+  // Claude Code resolves symlinks to real paths before hooks run, so feed an
+  // unresolved link to exercise the hook's own symlink resolution.
+  test("records nothing for a cwd reached through a symlink into an excluded project", async () => {
+    const real = realpathSync(sb.root);
+    const project = join(real, "proj");
+    const link = join(real, "link");
+    const other = join(real, "other");
+    mkdirSync(join(project, "sub"), { recursive: true });
+    mkdirSync(other, { recursive: true });
+    symlinkSync(project, link, "dir");
+
+    const add = runScript("cli/mentor-state.ts", {
+      args: ["exclude-project", "add", "--path", project],
+      dataDir: sb.dir,
+    });
+    expect(add.status).toBe(0);
+
+    for (const cwd of [link, join(link, "sub")]) {
+      const r = runScript(POST, {
+        input: payload({ ...write, cwd }),
+        dataDir: sb.dir,
+      });
+      expect(r.status).toBe(0);
+      expect(r.stdout).toBe("");
+      const { events } = await readEvidence(sb.dir, { maxEvents: 500 });
+      expect(events).toHaveLength(0);
+    }
+
+    const control = runScript(POST, {
+      input: payload({ ...write, cwd: other }),
+      dataDir: sb.dir,
+    });
+    expect(control.status).toBe(0);
+    const { events } = await readEvidence(sb.dir, { maxEvents: 500 });
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ topic: "skills", channel: "observed" });
   });
 });
 
