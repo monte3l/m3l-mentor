@@ -9,6 +9,9 @@
   "homepage": "https://mentor.monte3l.com",
   "repository": "https://github.com/monte3l/m3l-mentor",
   "license": "MIT",
+  "engines": {
+    "claude-code": ">=2.1.323"
+  },
   "keywords": [
     "anthropic",
     "claude-code",
