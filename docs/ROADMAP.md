@@ -50,7 +50,11 @@ symlinks and case folding. The ones the roadmap adds:
   Tests that run the real hooks cover them (see
   [`evals/README.md`](../evals/README.md)). They would become evals if those
   three capabilities arrive. An upstream request for them is optional and not
-  filed. Whether the eval docs support them is under [Unverified](#unverified).
+  filed. The eval docs settle two of the three: a case's `env` takes only
+  `EVAL_*` keys, so it cannot set the `CLAUDE_PLUGIN_OPTION_*` values the hooks
+  read, and a case sends one prompt (`context.history_file` replays a recorded
+  transcript before it). Whether a case can seed the data directory is under
+  [Unverified](#unverified).
   (tracker: M3L-92)
 - **The evidence log is never rotated.** It grows by about 5 MiB a year of heavy
   use, and only the last 2 MiB is read. That is accepted for 2.x, and no size
@@ -58,7 +62,9 @@ symlinks and case folding. The ones the roadmap adds:
   keeps the last events, run under the state lock, is the likely shape.
   (tracker: M3L-93)
 - **A broken install shows the learner nothing.** A broken install or an
-  unwritable data directory only shows in Claude Code's verbose output. A
+  unwritable data directory only shows in Claude Code's debug log (`claude --debug`),
+  because Claude Code does not show the stderr of a hook that exits 0 (the
+  [hooks reference](https://code.claude.com/docs/en/hooks.md#exit-code-0), read 2026-12-11). A
   `doctor` command that checks the install could surface it. It is considered
   and not planned for 2.x. (tracker: M3L-94)
 - **Few people can run the project.** See [Governance](GOVERNANCE.md#bus-factor).
@@ -79,9 +85,9 @@ Claims the project relies on but has not checked. Each row names the source and
 the date it was last looked at, so a reader can judge it. Open an issue of type
 Verify when someone intends to check one.
 
-| Claim                                                                                                  | Source                                                                                                                                                                         | Date       |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| A `claude plugin eval` case cannot seed `CLAUDE_PLUGIN_DATA`, set `userConfig` or run two live prompts | [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals.md): it documents none of the three, and says nothing on whether they are unsupported (tracker: M3L-40) | 2026-11-26 |
+| Claim                                                        | Source                                                                                                                                                                                                                                                                                                                                                                                                      | Date       |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| A `claude plugin eval` case cannot seed `CLAUDE_PLUGIN_DATA` | [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals.md): it names no way to set the plugin data directory, and limits `context.scaffold_script` to workspace files and git state. It does settle the other two parts of the old claim: `env` keys must match `EVAL_*`, so `userConfig` cannot be set, and a case has one prompt, after an optional recorded transcript (tracker: M3L-40) | 2026-12-11 |
 
 ## What this project will not do
 

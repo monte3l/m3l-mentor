@@ -261,7 +261,9 @@ ever asks to fetch some other domain, deny it.
   22.17 and earlier fail with `ERR_UNKNOWN_FILE_EXTENSION`. Node 24.0 to 24.2
   print an experimental-feature warning every time they run TypeScript, which
   the hooks' `--disable-warning=ExperimentalWarning` flag hides, and 24.3 does
-  not print it. `.node-version` (26) is the authority for development, and 26
+  not print it. Source: the [Node 24.3.0 release notes](https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V24.md#24.3.0)
+  list "module: remove experimental warning from type stripping"
+  ([#58643](https://github.com/nodejs/node/pull/58643)), read 2026-12-11. `.node-version` (26) is the authority for development, and 26
   is the Active LTS. CI also runs Node 24 and 22, and `engines` in
   `package.json` says `>=22.18.0`.
 - **pnpm**, only to work on a checkout: its checks and tests. Nothing is built,
