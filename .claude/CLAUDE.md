@@ -34,6 +34,11 @@ Run any task with `pnpm <script>`.
 Run `pnpm verify` before considering any task done — it reproduces CI
 locally.
 
+`enabledPlugins` in `.claude/settings.json` lists `claude-plugins-official` plugins
+only. The `m3l-*` plugins from the `monte3l` marketplace, this one included, stay out
+of it: each contributor who wants one runs `claude plugin install <name>@monte3l --scope local`,
+which enables it in the uncommitted `.claude/settings.local.json` for that clone only.
+
 ## Git Workflow
 
 **Conventional Commits (required)**, enforced by the `commit-msg` hook

@@ -43,6 +43,18 @@ Report a suspected security vulnerability privately. See
 Install pnpm and Node 22.18 or newer (`.node-version`, 26, is the authority), then run
 the commands in the [README](README.md#working-on-this-repo).
 
+To run a released `m3l-*` plugin, this one included, while you work in this clone,
+install it at local scope. It is enabled in the uncommitted
+`.claude/settings.local.json` for this clone only, because `.claude/settings.json`
+enables `claude-plugins-official` plugins only:
+
+```bash
+claude plugin marketplace add monte3l/m3l-plugins
+claude plugin install m3l-mentor@monte3l --scope local
+```
+
+To run your checkout instead, start a session with `claude --plugin-dir .`.
+
 | When                                           | What runs                                                                                                                                                                                                                                                                                                                                        |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Before you push                                | `pnpm verify`, which runs every gate below in one command                                                                                                                                                                                                                                                                                        |
