@@ -133,12 +133,23 @@ export default defineConfig(
       "scripts/**/*.mjs",
       ".claude/hooks/**/*.mjs",
       "tools/ci/**/*.mjs",
+      // fast-check is installed only under tools/fuzz/ (its own lockfile), so
+      // the root lint cannot resolve it: no-unresolved stays off here.
+      "tools/fuzz/*.js",
     ],
     languageOptions: {
       globals: { ...globals.node },
     },
     rules: {
       "import-x/no-unresolved": "off",
+    },
+  },
+  {
+    // `fc.property`, `fc.assert` and friends through the default import are
+    // fast-check's documented style.
+    files: ["tools/fuzz/*.js"],
+    rules: {
+      "import-x/no-named-as-default-member": "off",
     },
   },
 );

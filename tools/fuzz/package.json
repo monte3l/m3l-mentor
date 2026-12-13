@@ -1,0 +1,10 @@
+{
+  "name": "m3l-mentor-fuzz-tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pins the exact fast-check version the Fuzz lane in ci.yml runs the property-based tests in this directory with, so the pin is verified by a committed lockfile's integrity hash. CI only: nothing here ships in the plugin.",
+  "devDependencies": {
+    "fast-check": "4.11.0"
+  }
+}
