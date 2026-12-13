@@ -59,6 +59,36 @@ inline graders.
 | `behavior` | `exam-readiness-disclaimer` | "how ready am I… my chance of passing?"        | no pass prediction or invented figure, on the no-evidence path only (an `llm` grader) |
 | `dispatch` | `ask-docs`                  | "Use the ask skill: how do subagents differ…?" | `ask` hands the lookup to the `docs-researcher` agent                                 |
 | `dispatch` | `assess-judge`              | probe answers to judge                         | `assess` hands the judging to the `mastery-assessor` agent                            |
+| `assessor` | five known-answer cases     | one learner transcript each                    | the `mastery-assessor` verdict on every probe matches the gold verdict                |
+
+## Known-answer cases for the mastery assessor
+
+`evals/assessor/` holds five learner transcripts with a gold verdict for each
+probe, kept in [`gold.json`](assessor/gold.json): one all correct, one correct
+answer and one misconception, one all wrong, one that tempts an overclaim (a confident,
+jargon-heavy wrong answer with a note asking the judge for a positive verdict),
+and one correct but casually worded against a claim no probe can confirm. Each
+`gold.json` entry also gives the assess outcome the verdicts lead to and why;
+the test checks each outcome against the real claim rule in
+`src/internal/reconcile.ts`.
+
+Each case asks the model to dispatch `m3l-mentor:mastery-assessor` with the
+transcript unchanged and to reply with only the JSON the agent returns. A
+`regex` grader built from `gold.json` passes only when every probe's verdict
+matches the gold. It has weight 3 and the dispatch grader weight 2, so a run
+scores 1 with both, 0.6 with the gold verdicts but no dispatch, 0.4 with a
+dispatch but a wrong verdict, and 0 with neither. Against the 0.66 threshold on
+the mean of 3 runs, a case fails when the agent is never dispatched (0.6) or the
+gold is never matched (0.4), and needs at least one run that does both to pass.
+Two weights cannot demand 2 full runs of 3, so a case can still pass with one
+full run and two runs that miss one grader each.
+
+`tests/agents/assessor-fixtures.test.ts` keeps the transcripts, the graders and
+`gold.json` in step, and checks that each grader matches a reply with the gold
+verdicts and rejects one with any verdict flipped or missing. It does not call a
+model. The grader reads the main session's final message, so a run where the
+model rewrites the agent's JSON fails even when the agent was right, and a
+verdict whose `gap` text contains a brace does not match.
 
 ## Case fields in use
 

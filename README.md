@@ -301,8 +301,9 @@ and a $10 cap (`.github/workflows/evals.yml`):
 claude plugin eval . --trust-plugin --ablation none --max-cost-usd 5
 ```
 
-The 13 cases in `evals/` cover skill triggers for natural phrasing, the
-over-claim probe, and agent dispatch by `ask` and `assess`. The skill and agent
+The 18 cases in `evals/` cover skill triggers for natural phrasing, the
+over-claim probe, agent dispatch by `ask` and `assess`, and five known-answer
+checks of the `mastery-assessor` verdicts against gold verdicts. The skill and agent
 graders are `with-only` indicators, so they only score with `--ablation none`.
 The tip rate limit and the mastered-topic silence are not covered yet, because
 the eval docs do not say how to seed `CLAUDE_PLUGIN_DATA`. Results go to
