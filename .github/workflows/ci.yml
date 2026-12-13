@@ -176,11 +176,40 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node tools/ci/check-plugin-metadata.mjs
 
+  # Not a `verify.mjs` group either: property-based fuzz tests of the hook stdin
+  # parsing, the data file loaders and the export bundle import, with fast-check
+  # pinned by the integrity hash in tools/fuzz/package-lock.json. The file name
+  # is outside Vitest's and `node --test`'s default patterns, so `pnpm verify`
+  # and the other lanes run without installing it.
+  fuzz:
+    name: Fuzz
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+      - run: npm ci --ignore-scripts --prefix tools/fuzz
+      - run: node --test tools/fuzz/properties.js
+
   verify:
     name: verify
     runs-on: ubuntu-latest
     needs:
-      [format, lint, typecheck, build, test, node-lts-1, node-lts-2, plugin]
+      [
+        format,
+        lint,
+        typecheck,
+        build,
+        test,
+        node-lts-1,
+        node-lts-2,
+        plugin,
+        fuzz,
+      ]
     if: always()
     timeout-minutes: 5
     steps:

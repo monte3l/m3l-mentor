@@ -37,6 +37,23 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
 
+  # tools/fuzz/ pins the exact fast-check version ci.yml's Fuzz lane runs the
+  # property-based tests with, through a committed lockfile. Test-only: nothing
+  # there ships in the plugin.
+  - package-ecosystem: npm
+    directory: /tools/fuzz
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    cooldown:
+      default-days: 1
+    labels:
+      - dependencies
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
   # tools/deploy/ pins the wrangler version docs.yml deploys with. A bump
   # can change how the site is published, so it arrives as a reviewed PR with a
   # one-day cooldown.

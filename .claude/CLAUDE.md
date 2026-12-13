@@ -34,6 +34,13 @@ Run any task with `pnpm <script>`.
 Run `pnpm verify` before considering any task done — it reproduces CI
 locally.
 
+The fast-check property tests in `tools/fuzz/` are not a `verify` step, so the
+root needs no install: run `npm ci --ignore-scripts --prefix tools/fuzz`, then
+`node --test tools/fuzz/properties.js`, as CI's `Fuzz` lane does. Each run
+draws a new seed; `FUZZ_SEED=<seed>` replays a failure and `FUZZ_SCALE=20`
+searches deeper. `knip.json` ignores `fast-check`, which only `tools/fuzz/`
+installs.
+
 `enabledPlugins` in `.claude/settings.json` lists `claude-plugins-official` plugins
 only. The `m3l-*` plugins from the `monte3l` marketplace, this one included, stay out
 of it: each contributor who wants one runs `claude plugin install <name>@monte3l --scope local`,
