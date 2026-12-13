@@ -33,6 +33,14 @@
       "title": "Observe usage",
       "description": "Let the mentor note which Claude Code features you use (feature names only, never content, stored locally). Default on.",
       "default": true
+    },
+    "staleDays": {
+      "type": "number",
+      "title": "Stale after (days)",
+      "description": "Profile marks a topic stale when its newest evidence is older than this many days. Display only: levels never drop. Default 90.",
+      "default": 90,
+      "min": 1,
+      "max": 3650
     }
   }
 }

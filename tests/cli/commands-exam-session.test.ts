@@ -438,7 +438,12 @@ describe("exam-answer count mismatch", () => {
 
 describe("exam flow, other commands and purge", () => {
   test("an exam flow changes only the level of the answered topics in the topics view", async () => {
-    type Row = { id: string; level: string } & Record<string, unknown>;
+    type Row = {
+      id: string;
+      level: string;
+      lastEvidenceAt: string | null;
+      stale: boolean;
+    } & Record<string, unknown>;
     type View = { topics: Row[]; shadowedCustom: unknown };
     const ctx = await realCtx();
     const before = (await runOk(sb.dir, ["topics"], ctx)) as View;
@@ -451,18 +456,26 @@ describe("exam flow, other commands and purge", () => {
     expect(after.topics.map((row) => row.id)).toEqual(
       before.topics.map((row) => row.id),
     );
-    const withoutLevel = (row: Row): Record<string, unknown> => {
-      const { level: _level, ...rest } = row;
+    // The answered topic's level and evidence date move; nothing else does.
+    const answered = "api-key-handling";
+    const withoutAnswerFields = (row: Row): Record<string, unknown> => {
+      const { level: _level, lastEvidenceAt: _at, ...rest } = row;
       return rest;
     };
-    expect(after.topics.map(withoutLevel)).toEqual(
-      before.topics.map(withoutLevel),
+    expect(after.topics.map(withoutAnswerFields)).toEqual(
+      before.topics.map(withoutAnswerFields),
     );
+    const others = (view: View): Row[] =>
+      view.topics.filter((row) => row.id !== answered);
+    expect(others(after)).toEqual(others(before));
 
     const changed = after.topics
       .filter((row, i) => row.level !== before.topics[i]?.level)
       .map((row) => row.id);
-    expect(changed).toEqual(["api-key-handling"]);
+    expect(changed).toEqual([answered]);
+    const answeredRow = after.topics.find((row) => row.id === answered);
+    expect(answeredRow?.lastEvidenceAt).toBe("1970-04-11");
+    expect(answeredRow?.stale).toBe(false);
     const stored = readJson(sb.dir, "profile.json") as {
       topics: Record<string, { level: string }>;
     };

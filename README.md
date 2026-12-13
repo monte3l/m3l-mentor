@@ -147,12 +147,13 @@ The `exam` skill helps you prepare for four official Claude certification exams:
 
 ## Settings
 
-Both options are plugin options in `/config`.
+All three are plugin options in `/config`.
 
-| Option               | Default | Meaning                                                                                          |
-| -------------------- | ------- | ------------------------------------------------------------------------------------------------ |
-| `dial`               | 2       | Tip frequency from 0 (off) to 5 (most frequent). At 2 the minimum gap between tips is 30 minutes |
-| `transcriptAnalysis` | true    | Let the mentor note which features you use (feature names only, stored locally)                  |
+| Option               | Default | Meaning                                                                                                                                                                                             |
+| -------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dial`               | 2       | Tip frequency from 0 (off) to 5 (most frequent). At 2 the minimum gap between tips is 30 minutes                                                                                                    |
+| `transcriptAnalysis` | true    | Let the mentor note which features you use (feature names only, stored locally)                                                                                                                     |
+| `staleDays`          | 90      | `/m3l-mentor:profile` shows the date of each topic's newest evidence (among the last 10,000 events) and marks it stale past this many days (1 to 3650). Display only: a stale topic keeps its level |
 
 ## Manage the plugin
 
@@ -350,8 +351,8 @@ that may still change any of it in a minor release.
 
 - the seven skill names, invoked as `/m3l-mentor:<name>` (`ask`, `assess`,
   `exam`, `profile`, `quiz`, `teach`, `whats-new`);
-- the two plugin options, `dial` and `transcriptAnalysis`, with their meaning and
-  ranges;
+- the three plugin options, `dial`, `transcriptAnalysis` and `staleDays`, with
+  their meaning and ranges;
 - the export format that `export` writes and `import` reads. This is format
   version 1, and every 1.x release imports a version 1 export. A later format
   must keep reading version 1;

@@ -87,4 +87,21 @@ describe("plugin contract: plugin.json", () => {
       default: true,
     });
   });
+
+  test("staleDays is a number 1..3650 defaulting to 90, with a title and description", () => {
+    const userConfig = manifest["userConfig"] as Record<
+      string,
+      Record<string, unknown>
+    >;
+    expect(userConfig["staleDays"]).toMatchObject({
+      type: "number",
+      default: 90,
+      min: 1,
+      max: 3650,
+    });
+    expect(userConfig["staleDays"]?.["title"]).toEqual(expect.any(String));
+    expect(userConfig["staleDays"]?.["description"]).toEqual(
+      expect.any(String),
+    );
+  });
 });

@@ -53,8 +53,10 @@ and `profile`, invoked as `/m3l-mentor:<name>`. Each pre-approves exactly
 
 **Interface 2: the plugin options.** `dial` (0 to 5, default 2) and
 `transcriptAnalysis` (default on), which Claude Code hands to the hooks as
-`CLAUDE_PLUGIN_OPTION_DIAL` and `CLAUDE_PLUGIN_OPTION_TRANSCRIPTANALYSIS`. This
-is part of the public contract.
+`CLAUDE_PLUGIN_OPTION_DIAL` and `CLAUDE_PLUGIN_OPTION_TRANSCRIPTANALYSIS`, and
+`staleDays` (1 to 3650, default 90), which the `profile` skill passes to
+`topics --stale-days` through `${user_config.staleDays}`. This is part of the
+public contract.
 
 **Interface 3: hook events.** The hooks read the JSON Claude Code sends for
 `SessionStart`, `UserPromptSubmit`, `PostToolUse`, `Stop` and `PostCompact`, and

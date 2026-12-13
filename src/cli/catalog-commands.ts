@@ -7,7 +7,19 @@ import {
   type TopicId,
   type TopicType,
 } from "../internal/schema.ts";
-import { loadProfile, loadState, saveCatalogFile } from "../internal/store.ts";
+import {
+  DEFAULT_STALE_DAYS,
+  MAX_STALE_DAYS,
+  isStale,
+  newestEvidenceAt,
+  utcDate,
+} from "../internal/staleness.ts";
+import {
+  loadProfile,
+  loadState,
+  readEvidence,
+  saveCatalogFile,
+} from "../internal/store.ts";
 import {
   CliUsageError,
   requireOneOf,
@@ -23,7 +35,8 @@ import {
 
 /**
  * One topic as printed by `topics`: the merged catalog entry joined with the
- * learner's stored level and the state's per-topic mute.
+ * learner's stored level, the state's per-topic mute, and the topic's
+ * evidence recency (`lastEvidenceAt`, `stale`).
  *
  * @example
  * ```ts
@@ -40,6 +53,8 @@ import {
  *   level: "Unseen",
  *   introduced: false,
  *   muted: false,
+ *   lastEvidenceAt: "2026-12-01",
+ *   stale: false,
  * };
  * ```
  */
@@ -59,39 +74,95 @@ export interface CatalogTopicView {
   readonly level: Level;
   readonly introduced: boolean;
   readonly muted: boolean;
+  /**
+   * The UTC date (`YYYY-MM-DD`) of the newest evidence event for the topic
+   * at or after its `resetAt`, or `null` when there is none. Only the tail
+   * of `evidence.jsonl` that `readEvidence` returns is considered.
+   */
+  readonly lastEvidenceAt: string | null;
+  /**
+   * `true` when the newest such event is more than `staleDays` days old;
+   * `false` when exactly that old, in the future, or with no evidence.
+   */
+  readonly stale: boolean;
 }
 
 /**
- * `topics`: every entry of the merged catalog (bundled entries with the
- * user's overrides applied, then custom topics), in catalog order, joined
- * with the profile and the state. Disabled entries are listed with
- * `enabled: false`; `ambient` is always present, `false` only for an entry
- * marked `ambient: false`. `shadowedCustom` (always present, sorted, possibly
- * empty) lists custom topic ids dropped because a bundled topic already uses
- * them. Nothing is written.
+ * A positive decimal integer, optionally with an all-zero fraction (`90.0`),
+ * since Claude Code may render a number option that way.
+ */
+const STALE_DAYS_PATTERN = /^[1-9][0-9]*(\.0+)?$/;
+
+/**
+ * The `--stale-days` value as an integer from 1 to {@link MAX_STALE_DAYS},
+ * or {@link DEFAULT_STALE_DAYS} when the flag is absent.
+ */
+function staleDaysOf(args: ParsedArgs): number {
+  const raw = args.values.get("stale-days");
+  if (raw === undefined) return DEFAULT_STALE_DAYS;
+  if (!STALE_DAYS_PATTERN.test(raw)) throw new CliUsageError();
+  const days = Number(raw);
+  if (days > MAX_STALE_DAYS) throw new CliUsageError();
+  return days;
+}
+
+/**
+ * `topics [--stale-days <n>]`: every entry of the merged catalog (bundled
+ * entries with the user's overrides applied, then custom topics), in
+ * catalog order, joined with the profile and the state. Disabled entries
+ * are listed with `enabled: false`; `ambient` is always present, `false`
+ * only for an entry marked `ambient: false`. `shadowedCustom` (always
+ * present, sorted, possibly empty) lists custom topic ids dropped because a
+ * bundled topic already uses them.
  *
- * @throws MentorStateError when `catalog.json` fails to load or merge.
+ * Each row also carries `lastEvidenceAt` and `stale` (see
+ * {@link CatalogTopicView}), judged against `env.now` with the threshold
+ * `--stale-days`: an integer from 1 to {@link MAX_STALE_DAYS}, optionally
+ * written with an all-zero fraction (`90.0`); default
+ * {@link DEFAULT_STALE_DAYS}. Evidence comes from `readEvidence`, which
+ * reads only the tail of `evidence.jsonl` (at most `MAX_EVIDENCE_EVENTS`
+ * events), so a topic whose only evidence is older than that tail shows
+ * `lastEvidenceAt: null`. Staleness is informational: nothing is written
+ * and no level changes.
+ *
+ * @returns The rows; `shadowedCustom`; `staleDays`, the threshold used, as
+ * an integer; and `evidenceSkipped`, the count of evidence lines in the
+ * tail that were skipped as malformed plus valid events ignored because
+ * their `at` is after year 9999.
+ * @throws CliUsageError when `--stale-days` is not such an integer (checked
+ * before anything is read).
+ * @throws MentorStateError when `catalog.json` fails to load or merge, or a
+ * data file fails to read.
  *
  * @example
  * ```ts
  * import { topics } from "./catalog-commands.ts";
- * const { topics: rows, shadowedCustom } = await topics(env);
- * const quiet = rows.filter((row) => !row.ambient).map((row) => row.id);
+ * const { topics: rows, evidenceSkipped } = await topics(args, env);
+ * const stale = rows.filter((row) => row.stale).map((row) => row.id);
  * ```
  */
-export async function topics(env: CommandEnv): Promise<{
+export async function topics(
+  args: ParsedArgs,
+  env: CommandEnv,
+): Promise<{
   readonly topics: readonly CatalogTopicView[];
   readonly shadowedCustom: readonly string[];
+  readonly staleDays: number;
+  readonly evidenceSkipped: number;
 }> {
+  const staleDays = staleDaysOf(args);
   const { entries, shadowedCustom } = await loadMergedCatalog(env);
   const profile = await loadProfile(env.dir, env.now);
   const state = await loadState(env.dir, env.now);
+  const { events, skipped } = await readEvidence(env.dir);
+  const { newest, outOfRange } = newestEvidenceAt(events, profile.topics);
   const muted = new Set<string>(state.mutedTopics);
   return {
     topics: entries.map((entry) => {
       const stored = Object.hasOwn(profile.topics, entry.id)
         ? profile.topics[entry.id]
         : undefined;
+      const newestAt = newest.get(entry.id) ?? null;
       return {
         id: entry.id,
         title: entry.title,
@@ -105,9 +176,13 @@ export async function topics(env: CommandEnv): Promise<{
         level: stored?.level ?? "Unseen",
         introduced: stored?.introduced ?? false,
         muted: muted.has(entry.id),
+        lastEvidenceAt: newestAt === null ? null : utcDate(newestAt),
+        stale: isStale(newestAt, env.now, staleDays),
       };
     }),
     shadowedCustom,
+    staleDays,
+    evidenceSkipped: skipped + outOfRange,
   };
 }
 

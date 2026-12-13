@@ -88,7 +88,7 @@ const COMMANDS = {
     booleanFlags: ["replace"],
   }),
   purge: spec("purge --confirm", [], { booleanFlags: ["confirm"] }),
-  topics: spec("topics"),
+  topics: spec("topics [--stale-days <n>]", ["stale-days"]),
   "set-topic-override": spec(
     "set-topic-override --topic <id> [--enabled <true|false>] [--target <level>] [--style <style>] | --topic <id> --reset",
     ["topic", "enabled", "target", "style"],
@@ -236,7 +236,7 @@ function dispatch(
     case "purge":
       return purge(args, env);
     case "topics":
-      return topics(env);
+      return topics(args, env);
     case "set-topic-override":
       return setTopicOverride(args, env);
     case "set-changelog-version":

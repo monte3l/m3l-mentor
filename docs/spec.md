@@ -124,7 +124,7 @@ These values decide when the mentor stays quiet on a topic and when it quizzes a
 
 ```
 m3l-mentor/
-  .claude-plugin/plugin.json         # manifest (only `name` required); userConfig: dial, transcriptAnalysis
+  .claude-plugin/plugin.json         # manifest (only `name` required); userConfig: dial, transcriptAnalysis, staleDays
   output-styles/mentor.md            # voice and tip prefix; opt-in (no force-for-plugin)
   skills/                            # namespaced /m3l-mentor:<verb>
     teach/                           # on-demand lesson (style picker)
@@ -158,6 +158,7 @@ Notes:
 
 - Hooks are the deterministic part (rate limiting, state loading, usage observation). The output style and skills carry the soft behavior.
 - `PostToolUse` only appends observed evidence. `SessionStart` then recomputes levels from that evidence, **raise-only**: it never lowers a stored level (decay and truncation of the evidence window could otherwise erase a quiz-earned level), and the explicit `recompute` command and the learner-confirmed `reset-topic` are the only paths that lower one. This keeps tips from firing on topics the learner already uses.
+- `topics` reports each topic's `lastEvidenceAt` (the UTC date of its newest evidence in the evidence tail, ignoring evidence before a `reset-topic`) and `stale`, true when that evidence is older than `--stale-days` (1 to 3650, default 90; the `profile` skill passes the `staleDays` plugin option), plus `evidenceSkipped`, the evidence lines it could not use. Staleness is display only: it never lowers a level, which stays raise-only, and it suggests a refresh instead.
 - `Stop` `additionalContext` forces the conversation to continue, and `PreCompact`/`PostCompact` output cannot reach the model, so tips are injected on `UserPromptSubmit` and context is restored with `SessionStart` matcher `compact`.
 - Skills are namespaced by plugin: `/m3l-mentor:teach`, not `/mentor teach`. State access from skills goes through a small CLI (`src/cli/mentor-state.ts`), so Markdown never hand-edits JSON.
 - Plugin agents ignore `hooks`, `mcpServers` and `permissionMode` frontmatter; hooks ship at plugin level.
@@ -175,7 +176,7 @@ Notes:
 - A tip is only emitted if: it relates to the current task, the topic is below target mastery, the learner's dial permits, and the session is not in a "busy" state.
 - **Delivery (hybrid):** a command hook makes the deterministic decision (rate limit, dial, busy state, topic). The `UserPromptSubmit` hook then injects `additionalContext` asking the model to add one prefixed tip line after its answer. Compliance is soft; evals measure it.
 - Format: one or two lines, prefixed distinctly so it can be ignored or silenced; never blocks or alters the task result.
-- Controls: `userConfig` `dial` (0-5, default 2) and `transcriptAnalysis` (on/off), editable in `/config`; mute and per-topic mutes live in `state.json` and change through `/m3l-mentor:profile` or conversation. Dial 0 means silent.
+- Controls: `userConfig` `dial` (0-5, default 2), `transcriptAnalysis` (on/off) and `staleDays` (1-3650, default 90), editable in `/config`; mute and per-topic mutes live in `state.json` and change through `/m3l-mentor:profile` or conversation. Dial 0 means silent.
 - Mastered topics are silent unless a spaced Recall quiz is due.
 
 ## 7. On-demand lessons and reference
@@ -269,7 +270,7 @@ Confirmed by the user after checking this spec against current official docs:
 8. **Commands:** separate skills, namespaced `/m3l-mentor:<verb>`.
 9. **Tips:** hybrid delivery (hook decides, model words the tip on `UserPromptSubmit`).
 10. **Hook build:** none. The hooks and the CLI run `src/*.ts` directly, because Node removes the types itself. This replaces the earlier decision to commit a built `dist/` (2026-11-18): a generated executable artifact in version control fails OpenSSF Baseline OSPS-QA-05.01, and a verify step (`no-dist`) now fails if build output is ever committed again.
-11. **Controls:** `userConfig` for `dial` and `transcriptAnalysis`; `state.json` for mutes.
+11. **Controls:** `userConfig` for `dial`, `transcriptAnalysis` and `staleDays`; `state.json` for mutes.
 12. **Recompute:** the SessionStart recompute is raise-only; only the explicit `recompute` command and `reset-topic` lower a level.
 13. **Segments:** a segment ends on a topic change or a 30-minute idle gap. `Stop` and `PostCompact` only record activity.
 14. **Topic matching:** no generic single-word keywords, slash keywords match only at a word start, and model keywords are Claude-specific.
