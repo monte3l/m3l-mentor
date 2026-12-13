@@ -90,6 +90,14 @@ Markdown here follows m3l-design: bold, never italics, and tables for tabular
 data. The documentation site is built from the Markdown in this repository, and
 the docs check fails with the name of what drifted. Fix the page, never the kit.
 
+## Decision records
+
+Decision records are kept in the owners' private Confluence space, not in this
+repository. The owners edit them there directly, without a pull request, and
+the page history records each change. A pull request that a decision shapes
+says so in its description. The design decisions made before records were kept
+are in [`docs/spec.md`](docs/spec.md), sections 13, 14 and 14a.
+
 ## Versioning
 
 Releases follow Semantic Versioning, and the contract is defined under
