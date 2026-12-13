@@ -132,5 +132,5 @@ the hook tests.
   treats as a stop). The first version of these two cases passed or failed for
   that reason and not for the behaviour, so they were removed.
   `tests/skills/exam-skill.test.ts` pins that `exam-begin` comes before the
-  section that shows the question and that questions are grounded in docs; the
-  order of the docs lookup and the key is not pinned.
+  section that shows the question, that questions are grounded in docs, and
+  that the docs lookup comes before the key is fixed.

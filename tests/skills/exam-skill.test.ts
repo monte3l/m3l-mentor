@@ -77,6 +77,21 @@ describe("exam skill: item protocol ordering and recording", () => {
     expect(begin).toBeLessThan(show);
   });
 
+  test("the docs lookup is dispatched before exam-begin fixes the key", () => {
+    const dispatch = lineOf(/Dispatch the `m3l-mentor:docs-researcher` agent/);
+    expect(dispatch).toBeGreaterThan(-1);
+    expect(begin).toBeGreaterThan(-1);
+    expect(dispatch).toBeLessThan(begin);
+  });
+
+  test("the docs-grounding section comes before the fix-the-key section", () => {
+    const ground = lineOf(/^## .*\bGround\b/);
+    const fix = lineOf(/^## .*\bFix the key\b/);
+    expect(ground).toBeGreaterThan(-1);
+    expect(fix).toBeGreaterThan(-1);
+    expect(ground).toBeLessThan(fix);
+  });
+
   test("exam-begin comes before the exam-answer fence", () => {
     expect(answer).toBeGreaterThan(-1);
     expect(begin).toBeLessThan(answer);
