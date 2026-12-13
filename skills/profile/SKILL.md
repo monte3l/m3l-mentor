@@ -41,11 +41,18 @@ node ${CLAUDE_PLUGIN_ROOT}/src/cli/mentor-state.ts --data-dir ${CLAUDE_PLUGIN_DA
 ```
 
 ```bash
-node ${CLAUDE_PLUGIN_ROOT}/src/cli/mentor-state.ts --data-dir ${CLAUDE_PLUGIN_DATA} topics
+node ${CLAUDE_PLUGIN_ROOT}/src/cli/mentor-state.ts --data-dir ${CLAUDE_PLUGIN_DATA} topics --stale-days '${user_config.staleDays}'
 ```
 
+When that call exits 2, run `topics` once without `--stale-days` (it then uses 90 days)
+and say the stale setting could not be read.
+
 Summarise readably: topics grouped by level, topics due for review, calibration, mute
-and exclusion settings, and the goals. Leave out `Unseen` topics whose `ambient` is
+and exclusion settings, and the goals. For each topic you show that has evidence, give
+its `lastEvidenceAt` date, and mark it stale when `stale` is true, naming the
+`staleDays` threshold once. Stale means the evidence is old, not that the learner
+forgot: the level stays as it is, and a quick quiz or lesson refreshes it. Suggest one
+for the stale topics, without starting it. Leave out `Unseen` topics whose `ambient` is
 false: they are optional study topics the learner has not asked for. Every count (topics
 seen, totals) comes only from the `topics` or `get-profile` output by counting the rows
 you show; never state a count that is not computed from the output. Do not dump raw

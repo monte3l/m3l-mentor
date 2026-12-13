@@ -470,6 +470,29 @@ describe("batch recording and profile additions", () => {
     expect(usedCommands(show ?? "")).toContain("get-goals");
   });
 
+  describe("profile Show step and stale topics", () => {
+    const show = (): string =>
+      sectionOf(parseFrontmatter(readSkill("profile")).body, "Show") ?? "";
+
+    test("runs topics with --stale-days from the staleDays option", () => {
+      expect(
+        hasPhrase(
+          show(),
+          CLI("topics --stale-days '${user_config.staleDays}'"),
+        ),
+      ).toBe(true);
+    });
+
+    test("falls back to plain topics on exit 2", () => {
+      expect(hasPhrase(show(), "exits 2", true)).toBe(true);
+      expect(hasPhrase(show(), "without `--stale-days`", true)).toBe(true);
+    });
+
+    test("says stale never lowers the level", () => {
+      expect(hasPhrase(show(), "the level stays as it is", true)).toBe(true);
+    });
+  });
+
   test("profile documents the permission rule and never edits settings", () => {
     const text = readSkill("profile");
     expect(hasPhrase(text, "Bash(node */src/cli/mentor-state.ts *)")).toBe(
