@@ -120,6 +120,7 @@ Path-scoped rules auto-load on matching files:
 - `**/tests/**`, `**/*.test.ts` → `.claude/rules/tests.md`
 - `src/**`, `**/tests/**` → `.claude/rules/refactoring.md` (behavior-preserving changes)
 - `.claude/skills/**`, `.claude/agents/**` → `.claude/rules/agent-dispatch.md`
+- every file (no `paths:`) → `.claude/rules/sandbox-tests.md` (synced from monte3l/.github, change it there)
 
 ## Security
 
