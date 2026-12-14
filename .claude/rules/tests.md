@@ -41,11 +41,6 @@ the same in every monte3l repository (tracker: M3L-168). How this repository mee
 - **Never make a test double wait by counting event-loop turns** — a
   `setImmediate` retry-N-times loop is a latency guess passing locally and
   failing under CI load. Anchor the emit to a structural guarantee instead.
-- **Rebuild before trusting a cross-package result.** If tests resolve a
-  sibling package through its build output rather than its source, run the
-  build first — a stale `dist/` fails tests in an untouched package after an
-  export changes, and a `src/` edit never reaches a consumer's suite until
-  rebuilt.
 - **A test naming a precedence, ordering, or "every X" guarantee must make
   every arm reachable in its own setup** — exactly right yet prove nothing
   if the discriminating precondition never fires. Enumerate the set
