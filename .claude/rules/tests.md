@@ -10,26 +10,14 @@ paths:
 
 ## Tests under the sandbox
 
-Claude Code runs commands in the organization's sandbox, so a test that works in a plain shell
-can fail there. Three rules keep them working (tracker: M3L-168):
+The three sandbox rules are in `.claude/rules/sandbox-tests.md`, which the template sync keeps
+the same in every monte3l repository (tracker: M3L-168). How this repository meets them today:
 
-- A test fixture that makes a git commit passes `-c commit.gpgsign=false`. The sandbox cannot
-  reach `~/.gnupg`, so a global `commit.gpgsign` fails the commit.
-- A script or test makes temporary files with a template under `$TMPDIR`
-  (`mktemp -d "${TMPDIR:-/tmp}/name.XXXXXX"`). On macOS a `mktemp` with no template writes under
-  `/var/folders`, which the sandbox refuses.
-- Node's built-in `fetch` ignores the proxy and fails with `ENOTFOUND`. Set
-  `NODE_USE_ENV_PROXY=1` on the one command that needs the network, never globally, because a
-  test's stub server on `127.0.0.1` would then go through the proxy.
-
-What they mean here. `tests/hooks/git-state-hooks.test.ts` is the one test that commits: it sets
-its own git configuration instead (`GIT_CONFIG_GLOBAL=/dev/null` and a repo-local
-`commit.gpgsign false` before any commit), which meets the first rule the same way. A new
-fixture that commits does the same or passes `-c commit.gpgsign=false`. A test makes its
-temporary directory with `mkdtempSync(join(tmpdir(), "name-"))`, because `os.tmpdir()` reads
-`$TMPDIR`; never a fixed path such as `/tmp/fixture`. No test reaches the network, so the third
-rule applies only to a new one that does. On Linux the failing `fetch` can also report
-`EAI_AGAIN`.
+| Rule                             | Here                                                                                                                                                                                                                                                                                  |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No signing in a fixture commit   | `tests/hooks/git-state-hooks.test.ts` is the one test that commits: it sets its own git configuration instead (`GIT_CONFIG_GLOBAL=/dev/null` and a repo-local `commit.gpgsign false` before any commit). A new fixture that commits does the same or passes `-c commit.gpgsign=false` |
+| Temporary files under `$TMPDIR`  | A test makes its temporary directory with `mkdtempSync(join(tmpdir(), "name-"))`, because `os.tmpdir()` reads `$TMPDIR`. Never a fixed path such as `/tmp/fixture`                                                                                                                    |
+| Proxy variable only where needed | No test reaches the network today, so the rule applies only to a new test that does                                                                                                                                                                                                   |
 
 - **Assert the named behavior, not a proxy** — not `length > 0`, and not
   merely that the call "doesn't throw". A positive and a negative claim
