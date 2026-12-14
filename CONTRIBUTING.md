@@ -64,12 +64,12 @@ To run your checkout instead, start a session with `claude --plugin-dir .`.
 ## Dependencies
 
 The hooks and the CLI use no runtime package. The development packages are
-pinned by `pnpm-lock.yaml`, and the docs deploy tool in `tools/deploy/` and the
+pinned by `pnpm-lock.yaml`, and the pinned Claude Code CLI in `tools/ci/` and the
 fast-check fuzz tests in `tools/fuzz/` by their own lockfiles, installed with
 `npm ci --ignore-scripts`. Every GitHub Action is pinned by commit SHA, and a
 repository setting allows only a short list of them. Dependabot proposes Action
-pin bumps weekly, and bumps for the `tools/ci/`, `tools/deploy/` and
-`tools/fuzz/` lockfiles after a cooldown, and Dependency Review fails a
+pin bumps weekly, and bumps for the `tools/ci/` and `tools/fuzz/` lockfiles
+after a cooldown, and Dependency Review fails a
 pull request that adds a high-severity vulnerability or a license outside the
 allow list (see [`SECURITY.md`](SECURITY.md)). Adding a runtime dependency needs
 a reason in the pull request and the maintainer's agreement, because having none

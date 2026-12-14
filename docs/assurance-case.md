@@ -22,8 +22,7 @@ The architecture is in [Architecture](architecture.md).
 - The learner's machine: the hooks and the CLI run with the user's privileges.
 - The plugin's supply chain: the release tag, the catalog pin and the CI that
   builds and publishes the release.
-- The repository settings, the release GitHub App credentials and the
-  Cloudflare token for the docs site.
+- The repository settings and the release GitHub App credentials.
 
 **Actors and threats considered:**
 
@@ -79,7 +78,7 @@ The architecture is in [Architecture](architecture.md).
 | Economy of mechanism        | Plain TypeScript on Node's built-in modules, with no runtime dependency                                                 | `package.json`, knip                                                      |
 | Fail-safe defaults          | A failing hook exits quietly. A recompute at session start only raises a level. Tips are rate-limited and off at dial 0 | `src/hooks/`, tests                                                       |
 | Complete mediation          | Every state change goes through the CLI, and every change to `main` through the ruleset                                 | The skills' `allowed-tools`, the branch ruleset with an empty bypass list |
-| Open design                 | Everything is public, and the skills are plain Markdown a user can read before installing                               | The README and the docs site                                              |
+| Open design                 | Everything is public, and the skills are plain Markdown a user can read before installing                               | The README and the rest of the repository's Markdown                      |
 | Separation of privilege     | A merge needs a person other than the author, and a release needs the release workflow                                  | Ruleset, `release.yml`                                                    |
 | Least common mechanism      | State lives in the plugin's own data directory and is shared with no other plugin                                       | `${CLAUDE_PLUGIN_DATA}`                                                   |
 | Psychological acceptability | The mentor adds at most one short tip, can be muted in plain words, and everything stored can be shown or deleted       | The `profile` skill, the README                                           |

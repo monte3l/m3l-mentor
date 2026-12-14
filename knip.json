@@ -18,7 +18,7 @@
   ],
   "ignoreUnresolved": ["../../bin/lib/signed-range.mjs"],
   "ignoreExportsUsedInFile": true,
-  "ignoreBinaries": ["wrangler", "mkfifo"],
+  "ignoreBinaries": ["mkfifo"],
   "ignoreDependencies": [
     "@commitlint/config-conventional",
     "@commitlint/types",
