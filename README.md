@@ -10,7 +10,8 @@ m3l-mentor is a Claude Code plugin that mentors one learner on Claude
 and Claude Code. It keeps a private map of what you know, adds at most one short
 tip when it fits what you are doing, and teaches, quizzes and answers questions
 on request. It stays quiet on topics you have already shown you know. The
-docs are at [mentor.monte3l.com](https://mentor.monte3l.com).
+docs are the Markdown in this repository, listed under
+[Project docs](#project-docs).
 
 ## Who is this for
 
@@ -285,13 +286,12 @@ ever asks to fetch some other domain, deny it.
 pnpm install   # dependencies and the lefthook git hooks
 pnpm verify    # every gate CI runs: format, lint, harness, toolchain, knip,
                # typecheck, tests with coverage, node pin, no-dist,
-               # version-sync, docs site, file budget
+               # version-sync, docs, file budget
 ```
 
 ```bash
-node design/source/docs-kit/build.mjs --check      # docs site gate: links, page coverage, design checksums, doc-versus-code parity
-node design/source/docs-kit/build.mjs --out _site  # build the docs site locally
-node scripts/doc-parity.mjs                        # only the doc-versus-code parity checks
+node tools/check-docs.mjs     # docs gate: doc-versus-code parity, links, anchors, emphasis, alerts, design checksums
+node scripts/doc-parity.mjs   # only the doc-versus-code parity checks
 ```
 
 The evals call a real model, so each case run costs about $0.20. Run them
@@ -317,9 +317,6 @@ agent workflow. The code of conduct and support are the
 
 ### Project docs
 
-- [Documentation site](https://mentor.monte3l.com) -- these pages and
-  the skill and agent prompts, built from the repository's Markdown. A page is
-  on it only if it is listed in `docs.config.mjs`.
 - [`docs/spec.md`](docs/spec.md) -- the specification: mastery model, ambient engine,
   state and privacy, evaluation, and the decisions behind them.
 - [`.claude/CLAUDE.md`](.claude/CLAUDE.md) -- the commands, conventions and agent operating
@@ -334,8 +331,8 @@ agent workflow. The code of conduct and support are the
   the Gold criteria this project cannot meet.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) -- what is planned and what is ruled out.
 - [`SECURITY.md`](SECURITY.md) -- reporting a vulnerability.
-- [`design/README.md`](design/README.md) -- the vendored m3l-design copy that
-  styles the docs site.
+- [`design/README.md`](design/README.md) -- the vendored m3l-design copy and
+  the Markdown rules every page here follows.
 - [`CHANGELOG.md`](CHANGELOG.md) -- what changed in each release.
 - [`docs/research/`](docs/research) -- the living trackers for TypeScript and
   Claude Code harness guidance.

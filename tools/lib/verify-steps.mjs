@@ -96,8 +96,8 @@ export const CORE_STEPS = [
   {
     id: "docs",
     group: "lint",
-    name: "Check the docs site (docs-kit)",
-    cmd: ["node", "design/source/docs-kit/build.mjs", "--check"],
+    name: "Check docs against code and the design copy",
+    cmd: ["node", "tools/check-docs.mjs"],
   },
 ];
 

@@ -6,8 +6,8 @@
 // manifest's userConfig (names and defaults), and the Node version the README
 // names against .node-version.
 //
-// The docs kit runs this as a parity module (docs.config.mjs `parity`), so
-// `node design/source/docs-kit/build.mjs --check` covers it. Standalone:
+// `node tools/check-docs.mjs` runs this as a parity module (its `PARITY` list),
+// as the `docs` step of `pnpm verify` (tracker: M3L-298). Standalone:
 // `node scripts/doc-parity.mjs` prints ok or the drift and exits 1.
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -19,7 +19,7 @@ import {
   codeSpans,
   section,
   tableColumn,
-} from "../design/source/docs-kit/lib/parity.mjs";
+} from "../tools/lib/parity.mjs";
 
 const read = (root, path) => readFileSync(join(root, path), "utf8");
 

@@ -82,5 +82,5 @@ what a plugin can carry ([Plugin security](https://code.claude.com/docs/en/plugi
 **Interface 7: distribution.** The plugin is installed from the
 `monte3l/m3l-plugins` catalog, which pins a release tag and commit over HTTPS.
 Nothing is built and no generated file is committed: Node runs `src/*.ts` directly by removing the types, so the hooks and CLI run from a plain clone.
-The docs site at `mentor.monte3l.com` is static HTML deployed to
-Cloudflare Workers Static Assets.
+The documentation is the repository's Markdown, which GitHub renders: no docs
+site is built or deployed.
