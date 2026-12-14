@@ -13,8 +13,9 @@ and tailored with `/customize` for the plugin kind on Node.
 ## Tech Stack
 
 TypeScript, `strict: true`, ESM only (`"type": "module"`), compiled with
-`tsc` — no bundler by default. Package manager: `pnpm`. Node 22.18+ only
-(`.node-version` is the authority; `check:node-version` gates drift).
+`tsc` — no bundler by default. Package manager: `pnpm`. Node 22.18+ at run
+time (`engines`); `.node-version` pins the version CI and development use, and
+`check:node-version` fails a workflow that hardcodes another.
 
 ## Commands
 
@@ -60,8 +61,6 @@ while `HEAD` is `main`, and `guard-shared-checkout.mjs` blocks any edit,
 `.claude/skills/starting-work/` before beginning change-work if you haven't
 already settled the branch and PR decision.
 
-Never `git push --force` a shared branch.
-
 ## Architecture & Decisions
 
 There is no library entry point (`package.json` has no `main` or `exports`;
@@ -93,6 +92,8 @@ Also shipped: `.claude/agents/Explore.md` (fast read-only search) and
 Skills, each in `.claude/skills/<name>/`:
 
 - `starting-work` — pre-work gate: picks the branch and whether a PR is needed.
+- `customize` — tailors the groundwork baseline, adds a pack, applies a baseline update.
+- `working-tracker-items` — takes one `M3L` tracker item from reading to close-out.
 - `writing-commits` — drafts a Conventional Commit from the staged diff.
 - `creating-prs` — verifies gates, pushes, opens the PR and picks a merge path.
 - `triaging-ci` — diagnoses a failed CI run and proposes fixes.
@@ -107,10 +108,9 @@ guards fail closed (`onFailure: "block"`), and an auto, `acceptEdits` or
 `bypassPermissions` session overrides a spoke's `permissionMode`, so the
 hooks, not `permissionMode`, bound a spoke. Limits, the deny list, the
 `agent_id` rule and how to override a guard deliberately are in
-`.claude/rules/agent-dispatch.md`.
-
-Full dispatch-sizing and recovery guidance: `.claude/rules/agent-dispatch.md`
-(auto-loads when editing `.claude/skills/**` or `.claude/agents/**`).
+`.claude/rules/guard-limits.md`; dispatch sizing and recovery are in
+`.claude/rules/agent-dispatch.md`. Both auto-load when editing
+`.claude/skills/**` or `.claude/agents/**`.
 
 ## Coding, errors & tests
 
@@ -119,7 +119,7 @@ Path-scoped rules auto-load on matching files:
 - `src/**` → `.claude/rules/src.md`
 - `**/tests/**`, `**/*.test.ts` → `.claude/rules/tests.md`
 - `src/**`, `**/tests/**` → `.claude/rules/refactoring.md` (behavior-preserving changes)
-- `.claude/skills/**`, `.claude/agents/**` → `.claude/rules/agent-dispatch.md`
+- `.claude/skills/**`, `.claude/agents/**` → `.claude/rules/agent-dispatch.md`, `.claude/rules/guard-limits.md`
 - every file (no `paths:`) → `.claude/rules/sandbox-tests.md` (synced from monte3l/.github, change it there)
 
 ## Security
