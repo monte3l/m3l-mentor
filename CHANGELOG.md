@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.3.0](https://github.com/monte3l/m3l-mentor/compare/m3l-mentor--v2.2.0...m3l-mentor--v2.3.0) (2026-12-16)
+
+
+### Features
+
+* **profile:** show each topic's last evidence date and a stale marker ([#195](https://github.com/monte3l/m3l-mentor/issues/195)) ([401fc9c](https://github.com/monte3l/m3l-mentor/commit/401fc9cdb663f44d0e05c9f752a5acfb5a5ffa03))
+
+
+### Bug Fixes
+
+* **plugin:** declare a Claude Code 2.1.323 floor and date the tested range ([#185](https://github.com/monte3l/m3l-mentor/issues/185)) ([cd0f655](https://github.com/monte3l/m3l-mentor/commit/cd0f655c4fa69127ee11e0a490ed025a500e24d4))
+
 ## [2.2.0](https://github.com/monte3l/m3l-mentor/compare/m3l-mentor--v2.1.3...m3l-mentor--v2.2.0) (2026-12-07)
 
 
