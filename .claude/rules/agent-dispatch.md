@@ -7,10 +7,10 @@ paths:
 # Subagent dispatch rules (truncation prevention & recovery)
 
 > The terse checklist consulted when dispatching or resuming a spoke. No
-> natural path-glob covers "dispatching a subagent," so this rule is also
-> referenced from CLAUDE.md's Agent Operating Model section, which states the
-> RED, GREEN and review loop itself. What the guards cover, and how to
-> override one deliberately, is in `.claude/rules/guard-limits.md`.
+> natural path-glob covers "dispatching a subagent," so CLAUDE.md's Agent
+> Operating Model section, which states the RED, GREEN and review loop itself,
+> says to read this file before the first dispatch. What the guards cover, and
+> how to override one deliberately, is in `.claude/rules/guard-limits.md`.
 
 **Spokes do not nest, and their `permissionMode` is not a safety property.**
 Claude Code lets a subagent spawn its own, three layers deep by default
@@ -104,10 +104,11 @@ guards bound a spoke, not `permissionMode`. Source:
   assumptions against each target's own docs/tests before dispatch, not
   just the file scope — a defect here can be semantically wrong but
   syntactically valid, passing typecheck/lint/build clean.
-- **Make barrel/index wiring its own numbered, separately-verified step in
-  any multi-file dispatch.** It's the step most often left for last, so it's
-  the step truncation most often lands on — a missing re-export line passes
-  the suite green while nothing in the new module is actually reachable.
+- **Make wiring its own numbered, separately-verified step in any multi-file
+  dispatch**: a command registered in `src/cli/commands.ts`, or a hook event in
+  `hooks/hooks.json`. It's the step most often left for last, so it's the step
+  truncation most often lands on — the new module's own tests pass while
+  nothing reaches it.
 
 ## Before wiring a new hook or workflow script
 

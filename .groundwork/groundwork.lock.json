@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "kind": "m3l-groundwork/lock",
-  "baseVersion": "1.7.0",
+  "baseVersion": "1.9.0",
   "origin": "fresh",
   "tokens": {
     "PROJECT_NAME": "m3l-mentor",
     "YEAR": "2026"
   },
   "via": "update",
-  "updatedAt": "2026-11-29T14:45:04.994Z",
+  "updatedAt": "2026-12-16T16:25:36.604Z",
   "skip": [
     ".claude/hooks/guard-js-extension.mjs",
     "CLAUDE.md",
@@ -100,7 +100,7 @@
       "path": ".claude/hooks/guard-js-extension.mjs",
       "source": "core",
       "baseSha256": "c795435b4df68e781f1615349397e4bf0cf6e6d87cfab78703a08f4487fa4831",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": ".claude/hooks/guard-no-commonjs.mjs",
@@ -171,8 +171,8 @@
     {
       "path": ".claude/rules/agent-dispatch.md",
       "source": "core",
-      "baseSha256": "b2cd24661ce31b9a59cbf875ad41ec328f268836e5ce9524ea0e5595cc6a5a3c",
-      "status": "installed"
+      "baseSha256": "e3ca005c3b0b2924ba0a29c838e755b4fe5619df855c94d75b4e5adee98b43c7",
+      "status": "kept"
     },
     {
       "path": ".claude/rules/refactoring.md",
@@ -195,8 +195,8 @@
     {
       "path": ".claude/settings.json",
       "source": "core",
-      "baseSha256": "0d622e6cdf5b9eeea649bbc1348631f67e0e29674970a2f512ee84e893bb5e6d",
-      "status": "installed"
+      "baseSha256": "34366e592e4530795f6870f16e5b8a6f71178f7ee4c870a6332f65bcad43d8a3",
+      "status": "kept"
     },
     {
       "path": ".claude/skills/creating-prs/SKILL.md",
@@ -381,7 +381,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "source": "core",
-      "baseSha256": "bd65c8b6d2eb6547e6ece75aa7dc436889da6372eb6faf7d0c81a9008422baa1",
+      "baseSha256": "7333403b4029dca9e3dca957cd42a7ce9ef44183e827342d31aaf6679e79064d",
       "status": "installed"
     },
     {
@@ -405,13 +405,13 @@
     {
       "path": ".github/workflows/scorecard.yml",
       "source": "pack:supply-chain",
-      "baseSha256": "96340e8a4153db6262b48f9a5e0ccd7ce34d068aaad9797339b85f954ef02aed",
+      "baseSha256": "fcbdba18b1b5bea793096f625c03283e905f0f05214bd4e1dfe9487261f101aa",
       "status": "kept"
     },
     {
       "path": ".github/workflows/security-audit.yml",
       "source": "core",
-      "baseSha256": "52c6cd933c5e91d13dd2765b395dc9cefd158e5335aa961d521b7bcbc85be56a",
+      "baseSha256": "34a31d3349a2529d4ae8acece40e4a0f0aac4b209d66a2508bde38c785dd4423",
       "status": "installed"
     },
     {
@@ -430,7 +430,7 @@
       "path": ".node-version",
       "source": "core",
       "baseSha256": "20d2add851bf39edcc6b5e830930f962db7e19dffa2cab8610eed551eda6c302",
-      "status": "kept"
+      "status": "installed"
     },
     {
       "path": ".npmrc",
@@ -454,7 +454,7 @@
       "path": "CLAUDE.md",
       "source": "core",
       "baseSha256": "a156da5f66732ab5886f1e3d6e6e0383a3346bece439f1bb022f787b9b12fc3e",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "README.md",
@@ -466,109 +466,109 @@
       "path": "bin/check-exports.mjs",
       "source": "core",
       "baseSha256": "e1fdc6e2819ef42b5a9cbf4cee2eee1e814b4bdf6ca26d59fa401eccf0d8218b",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/check-file-budget.mjs",
       "source": "pack:quality",
       "baseSha256": "ae7781b6de48825ee17e8371bd06d8df5e25e52c813565c2f828ce30cd61577d",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/check-harness.mjs",
       "source": "core",
       "baseSha256": "9d36f1ee20ee71d9264dd5484a82269ca8e07f1f0e64bd0d43b7dd06ec5ed527",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/check-node-version.mjs",
       "source": "core",
       "baseSha256": "e3dbba0f799f6a181b0be0ff99e610f10798864b324eb28a2cc1ec858443f78e",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/check-toolchain.mjs",
       "source": "core",
       "baseSha256": "00edc7fae95872b9c081ea50b44bac6eae1968929023574709d93eba16974ab4",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/file-budget-baseline.json",
       "source": "pack:quality",
       "baseSha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/lib/agent-roster.mjs",
       "source": "core",
       "baseSha256": "ac3f49d31383164b638025f2c353dda3fece4144434d04707dced8ae71d0a3c3",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/lib/frontmatter.mjs",
       "source": "core",
       "baseSha256": "dd249f506caef5956257ea43409cda96ea32c6ac42049f1b5664d7876e8028f1",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/lib/harness-rules.mjs",
       "source": "core",
       "baseSha256": "59f828e265c120c33e15b511f58174529cd7b08d08e2a82caf0583035db4c482",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/lib/protected-paths.mjs",
       "source": "core",
       "baseSha256": "b4bf02924aa9cbd751a0d8e0c65e449bc5ff978ecf142c1132c545002b1b29cf",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/lib/report.mjs",
       "source": "core",
       "baseSha256": "eac1d571073aad9225b94b083734aa97712547c44a1edb1d5989ca57d63f3c4c",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/lib/signed-range.mjs",
       "source": "core",
       "baseSha256": "9a2ebb49c674b998f2609b0e5ef0db231de8c274c2078e02437662c1e613cc36",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/lib/toolchain-rules.mjs",
       "source": "core",
       "baseSha256": "cf0feb340debff9d5b594f89ed61eff4157342e0f1c57206ebfa5fa2d1b4586e",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/lib/verify-steps.mjs",
       "source": "core",
       "baseSha256": "f9b9c63fde4dd704c4111ff266be277807f4d898358abb60282eccdea8fc7b22",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/lib/verify-steps.packs.json",
       "source": "core",
       "baseSha256": "21f2b54759399b84b5a6d751b9591899aefba16edf0a91586259ad52a08b85a7",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/lint-commit.mjs",
       "source": "core",
       "baseSha256": "213454f0a50b3e17b33d7a7c3d3152cca40e415c3fc6006c34c6d58156541523",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/strip-claude-trailers.mjs",
       "source": "core",
       "baseSha256": "5d7979d45cf4f815d3153545a154cd0227cc5c7c8958f610db7af50466861861",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "bin/verify.mjs",
       "source": "core",
       "baseSha256": "a03e518ee8cb0604a2a5c06fd0bfd596f7399c25acfae5a14067f735dbdc5ed7",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "commitlint.config.js",
@@ -609,8 +609,8 @@
     {
       "path": "package.json",
       "source": "core",
-      "baseSha256": "de9eb70ee8bee0bb6852ddd9ae14aeb12e779fb81078a039e660a6176461c15c",
-      "status": "installed"
+      "baseSha256": "092cdecb243f821443edeeee0648d8ec2932aa1e7dca76cebe9a56d8ffdf7096",
+      "status": "kept"
     },
     {
       "path": "pnpm-workspace.yaml",
@@ -622,13 +622,13 @@
       "path": "src/index.ts",
       "source": "core",
       "baseSha256": "48c4799dde9446352c119cb792ccaa24e6bf0851382728df72da9d93d49a27a4",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "tests/index.test.ts",
       "source": "core",
       "baseSha256": "3c28f9dbd6162cd61ec886a6a006d3269a20d576054a920d352c2f6fc4bd5590",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "tools/ci/vitest-summary.mjs",
@@ -646,7 +646,7 @@
       "path": "tsconfig.build.json",
       "source": "core",
       "baseSha256": "050e53cb5c1e9d81f938fa6dce93ed4243a794db8af36f609002da8e75df4def",
-      "status": "installed"
+      "status": "declined"
     },
     {
       "path": "tsconfig.json",

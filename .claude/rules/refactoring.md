@@ -25,10 +25,12 @@ It is not feature, performance, or behavior work — those are separate commits.
   commit, separate from the feature/fix.
 - **A refactor MUST NOT** add features, change observable behavior, add a
   dependency, or change a public interface unless that is the explicit purpose.
-- **Semver hazard:** changing an exported signature or the `exports` map is a
-  breaking change, not a free refactor — keep the public surface stable or plan
-  the major bump. New capability surfaces through the existing barrel/entry
-  point, never a new subpath added casually.
+- **Semver hazard:** the public contract is the list under "Versioning policy" in
+  the README: the skill names, the plugin options, the export format and the
+  guarantees in the roadmap. Changing one is a breaking change, not a free
+  refactor — keep it stable or plan the major bump. An exported TypeScript
+  signature is not part of it, because the package has no `main` or `exports`,
+  so update every caller in the same commit instead.
 - **Tests are production code:** rename a test when its behavior is renamed, delete
   tests that no longer assert a contract, refactor a shared fixture once (not every
   caller), and update a mock target the moment the impl's I/O primitive changes (a
