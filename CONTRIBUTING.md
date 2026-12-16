@@ -87,8 +87,10 @@ is part of why the plugin is safe to install.
    pass and a code owner other than its author approves it.
 
 Markdown here follows m3l-design: bold, never italics, and tables for tabular
-data. The documentation site is built from the Markdown in this repository, and
-the docs check fails with the name of what drifted. Fix the page, never the kit.
+data. The docs are the Markdown in this repository, starting from the
+[README](README.md) and [`docs/`](docs/), and GitHub renders them. The docs check
+(`node tools/check-docs.mjs`) fails with the name of what drifted. Fix the page,
+never the check.
 
 ## Decision records
 
