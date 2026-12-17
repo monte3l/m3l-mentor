@@ -6,16 +6,20 @@ name: Release
 # release, a repository-specific job may attach assets to it, and `finalize`
 # attests and publishes it.
 #
-# The two shared workflows are pinned to a full commit SHA like any action:
-# Dependabot's `github-actions` entry keeps the pin current. Everything
-# specific to this repository (an npm publish, a tarball) is a job between
-# `prepare` and `finalize`, never a change to the shared workflows.
+# The two shared workflows are pinned to a full commit SHA like any action,
+# but nothing moves the pin: Dependabot moves a SHA pin only to a newer tagged
+# release, and monte3l/.github has no tags. A person moves it in a pull
+# request. Everything specific to this repository (an npm publish, a tarball)
+# is a job between `prepare` and `finalize`, never a change to the shared
+# workflows.
 #
 # Adopting:
 #   1. Copy a starter from blueprint/files/release-please/ to
 #      `release-please-config.json` and `.release-please-manifest.json`.
-#   2. The organization secrets RELEASE_APP_CLIENT_ID and
-#      RELEASE_APP_PRIVATE_KEY must be shared with this repository.
+#   2. This repository needs a `release` environment, limited to `main`, that
+#      holds the secrets RELEASE_APP_CLIENT_ID and RELEASE_APP_PRIVATE_KEY.
+#      Every job of the two shared workflows runs in it, so each one waits for
+#      an approval when the environment has required reviewers.
 #   3. Set `notify` to the repositories that consume this one's releases
 #      (for example `["m3l-plugins"]`), or leave it empty.
 #
@@ -47,7 +51,7 @@ jobs:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     permissions:
       contents: read
-    uses: monte3l/.github/.github/workflows/release-prepare.yml@c3c408a7a01c45e88b0d839080347bd2ede40e12 # main
+    uses: monte3l/.github/.github/workflows/release-prepare.yml@07b3dcd5df863a03cf3fa88604423b64dd9d2307 # main
     secrets:
       RELEASE_APP_CLIENT_ID: ${{ secrets.RELEASE_APP_CLIENT_ID }}
       RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -71,9 +75,30 @@ jobs:
       id-token: write
       attestations: write
     steps:
+      # `main` first, with its history, then the released commit: the one the
+      # draft's tag points at. Not this run's own, because the run may have
+      # waited for an approval, or be a later one that picks up a failed release.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: main
+          fetch-depth: 0
           persist-credentials: false
+
+      # No code from the released commit runs before this proves it is on
+      # `main`, so this job never builds or attests unmerged code.
+      - name: Switch to the released commit, which must be on main
+        env:
+          RELEASED_SHA: ${{ fromJSON(needs.prepare.outputs.outputs_json).sha }}
+        run: |
+          if [[ ! "$RELEASED_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error title=No released commit::release-please reported '${RELEASED_SHA}', not a commit."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$RELEASED_SHA" origin/main; then
+            echo "::error title=Released commit is not on main::${RELEASED_SHA} is not in the history of main."
+            exit 1
+          fi
+          git checkout --detach "$RELEASED_SHA"
 
       - name: Build the source tarball
         env:
@@ -113,9 +138,12 @@ jobs:
     if: needs.prepare.outputs.releases_created == 'true'
     permissions:
       contents: write
-    uses: monte3l/.github/.github/workflows/release-publish.yml@c3c408a7a01c45e88b0d839080347bd2ede40e12 # main
+    uses: monte3l/.github/.github/workflows/release-publish.yml@07b3dcd5df863a03cf3fa88604423b64dd9d2307 # main
     with:
       tag: ${{ needs.prepare.outputs.tag_name }}
+      # The commit `assets` built. `finalize` refuses a draft whose assets were
+      # built from any commit but the released one.
+      built-sha: ${{ fromJSON(needs.prepare.outputs.outputs_json).sha }}
       notify: '["m3l-plugins"]'
     secrets:
       RELEASE_APP_CLIENT_ID: ${{ secrets.RELEASE_APP_CLIENT_ID }}
