@@ -120,9 +120,10 @@ request before you merge it.
    `package.json` and writes the new section of `CHANGELOG.md`. Review both,
    then merge it with a merge commit.
 3. Merging it tags `m3l-mentor--vX.Y.Z` and creates the GitHub release as
-   a draft with that changelog section as its notes. The workflow then
-   publishes it. Nothing is tagged by hand. Releases up to 1.2.0 carry the
-   earlier name, `m3l-claude-mentor--vX.Y.Z`.
+   a draft with that changelog section as its notes. The workflow builds the
+   tarball from the tagged commit, after checking that it is on `main`, and then
+   publishes the release. Nothing is tagged by hand. Releases up to 1.2.0 carry
+   the earlier name, `m3l-claude-mentor--vX.Y.Z`.
 4. The workflow sends `release-published` to `monte3l/m3l-plugins`, which opens
    a pull request that moves the catalog pin.
 

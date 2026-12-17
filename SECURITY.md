@@ -149,7 +149,10 @@ gh attestation verify m3l-mentor-X.Y.Z.tar.gz \
 
 A pass means the file is byte-for-byte what the release workflow built from this
 repository, and `--signer-workflow` pins the expected identity: that workflow
-file in this repository, and nothing else.
+file in this repository, and nothing else. The commit in the provenance is the
+one the workflow run started from, which can differ from the released commit, for
+example when a later run picks up a failed release. The release tag names the
+commit that was built.
 
 **Use the repository name the release was built under.** The attestation
 records the repository and workflow path as they were at build time. For a
