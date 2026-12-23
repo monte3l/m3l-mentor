@@ -15,9 +15,12 @@ name: Evals
 #   choosing to dispatch an agent, so one flaky run should not fail the week.
 #   Do not set 0.67: 2/3 is below it. A case below it exits 1 and a hit cost cap exits 2.
 #   Both fail the run, which GitHub emails to the maintainer.
-# - The credential is the ANTHROPIC_API_KEY secret of the `evals` environment,
-#   which is restricted to `main`. Use a key from a workspace with its own spend
-#   limit.
+# - There is no API key. The eval step trades GitHub's identity token for a
+#   short-lived Claude API token (Workload Identity Federation). The IDs it needs
+#   are variables of the `evals` environment, which is restricted to `main`. They
+#   are not secrets. The federation rule in the Claude Console decides who may
+#   trade a token, and points at a workspace with its own spend limit. See
+#   SECURITY.md, "Secrets and credentials".
 # - Results are uploaded as a run artifact for 14 days.
 on:
   schedule:
@@ -43,12 +46,14 @@ jobs:
     timeout-minutes: 45
     environment:
       name: evals
-      # No deployment of its own: the environment only scopes the secret to `main`.
+      # No deployment of its own: the environment limits the job to `main`, and its
+      # name is part of the identity that the federation rule accepts.
     permissions:
       contents: read
+      id-token: write # to ask GitHub for the identity token
     steps:
-      # Always `main`, whatever ref a manual dispatch picked: the secret is
-      # scoped to `main`, and the plugin under test is the released line.
+      # Always `main`, whatever ref a manual dispatch picked: the environment
+      # only accepts `main`, and the plugin under test is the released line.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
@@ -59,17 +64,75 @@ jobs:
           node-version-file: .node-version
 
       # No --ignore-scripts: the package's install script fetches the binary.
-      # The key is set on the eval step only, never here. See SECURITY.md,
+      # `id-token: write` gives every step the two variables that can request an
+      # identity token, so they are taken away from the install. See SECURITY.md,
       # "Accepted: CI install script".
-      - run: npm ci --prefix tools/ci
+      - run: env -u ACTIONS_ID_TOKEN_REQUEST_URL -u ACTIONS_ID_TOKEN_REQUEST_TOKEN npm ci --prefix tools/ci
       - run: echo "$PWD/tools/ci/node_modules/.bin" >> "$GITHUB_PATH"
 
+      # GitHub's identity token lasts about 5 minutes and can be traded once, and
+      # the Claude API token it buys lasts about 10, while a run takes longer and
+      # starts many `claude` processes. So:
+      # - the identity token file is rewritten every minute, and Claude Code reads
+      #   it again each time it renews its API token;
+      # - the processes share one API token through a federation profile in
+      #   ANTHROPIC_CONFIG_DIR. With the variables alone, each process with its own
+      #   home folder trades the same identity token and all but the first get a 401.
+      # The profile only has to exist: the IDs come from the variables. This is
+      # what anthropics/claude-code-action does (base-action/src/workload-identity.ts).
       - name: Run the evals
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           # Passed through the environment, never interpolated into the script.
           CASE: ${{ inputs.case }}
         run: |
+          set -euo pipefail
+          umask 077
+
+          : "${ANTHROPIC_FEDERATION_RULE_ID:?is not set in the evals environment}"
+          : "${ANTHROPIC_ORGANIZATION_ID:?is not set in the evals environment}"
+          : "${ANTHROPIC_SERVICE_ACCOUNT_ID:?is not set in the evals environment}"
+          : "${ANTHROPIC_WORKSPACE_ID:?is not set in the evals environment}"
+
+          # Kept as plain shell variables, so no process started below inherits them.
+          request_url=$ACTIONS_ID_TOKEN_REQUEST_URL
+          request_token=$ACTIONS_ID_TOKEN_REQUEST_TOKEN
+          unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+
+          wif_dir=$(mktemp -d "$RUNNER_TEMP/wif.XXXXXX")
+          refresher=
+          cleanup() {
+            if [ -n "$refresher" ]; then kill "$refresher" 2>/dev/null || true; fi
+            rm -rf "$wif_dir"
+          }
+          trap cleanup EXIT
+
+          export ANTHROPIC_IDENTITY_TOKEN_FILE="$wif_dir/identity-token"
+          export ANTHROPIC_CONFIG_DIR="$wif_dir/anthropic"
+          export ANTHROPIC_PROFILE=default
+          mkdir -p "$ANTHROPIC_CONFIG_DIR/configs"
+          echo '{"version":"1.0","authentication":{"type":"oidc_federation"}}' \
+            > "$ANTHROPIC_CONFIG_DIR/configs/default.json"
+
+          # The header goes through stdin, to keep the request token off the command
+          # line. The file is replaced in one move, so no reader sees half of it.
+          write_identity_token() {
+            printf 'Authorization: Bearer %s\n' "$request_token" |
+              curl -fsS --retry 3 --max-time 20 -H @- \
+                "$request_url&audience=https://api.anthropic.com" |
+              jq -er .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE.new" &&
+              mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.new" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+          }
+          write_identity_token
+          while sleep 60 > /dev/null 2>&1; do
+            write_identity_token ||
+              echo "::warning::Could not refresh GitHub's identity token. Trying again in a minute."
+          done &
+          refresher=$!
+
           args=()
           if [ -n "$CASE" ]; then
             args+=(--case "$CASE")

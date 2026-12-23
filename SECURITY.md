@@ -98,11 +98,20 @@ web fetch tool. These are the credentials the repository's automation uses.
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`    | Secrets of the `docs-cloudflare` environment, limited to `main`. No workflow reads them since this repository stopped publishing a docs site (tracker: M3L-298) | Nothing here. They are deleted with the environment                                                                                      |
 | `JANITOR_APP_CLIENT_ID`, `JANITOR_APP_PRIVATE_KEY` | Secrets of the `env-janitor` environment, limited to `main`, read by `environments.yml`                                                                         | A GitHub App that deletes stale deployment environments                                                                                  |
 | `GITLEAKS_LICENSE`                                 | Organization secret shared with this repository                                                                                                                 | A free license for the Gitleaks action. It reads nothing in the repository                                                               |
-| `ANTHROPIC_API_KEY`                                | Secret of the `evals` environment, read only by the weekly `evals.yml`                                                                                          | Runs `claude plugin eval` against a real model, with a cost cap                                                                          |
 
-Only `evals.yml` holds an Anthropic API key, and it runs weekly and on demand,
-never on a pull request. Run by hand, the evals use whichever credential
-`claude` resolves on the maintainer's machine.
+**The evals hold no key.** `evals.yml` runs weekly and on demand, never on a
+pull request, and signs in to the Claude API with
+[Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation).
+GitHub gives the job an identity token that lasts about five minutes, and the
+API trades it for an access token that lasts about ten. Both are renewed while
+the job runs, kept in a temporary folder and deleted when the step ends. The
+four IDs the trade needs (`ANTHROPIC_FEDERATION_RULE_ID`,
+`ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID` and
+`ANTHROPIC_WORKSPACE_ID`) are variables of the `evals` environment. They are
+not secrets: what protects the account is the federation rule, which accepts
+only this repository, the `evals` environment and `evals.yml` on `main`, and
+gives access to one workspace that has its own spend limit. Run by hand, the
+evals use whichever credential `claude` resolves on the maintainer's machine.
 
 **Storing.** A credential lives only in GitHub's secret store, or in the
 maintainer's password manager. It is never written to a file in the repository,
@@ -119,12 +128,13 @@ is revoked when the new one is in place. GitHub shows no expiry date for the App
 keys, so they are rotated by hand, with `bin/env-secrets.sh set NAME` in
 `monte3l/.github`, which writes a key to the environment of every repository that
 has one. The App keys were
-last rotated on 2026-12-01 and are next due on 2027-12-01. `ANTHROPIC_API_KEY`
-was issued on 2026-11-25 and expires on 2026-12-25.
+last rotated on 2026-12-01 and are next due on 2027-12-01. The evals have
+nothing to rotate.
 
 **If one is exposed.** Revoke it first, then rotate it, check the workflow runs
 and the provider's audit log for use, and clean up the history. Publish an
-advisory if anything was released or deployed with it.
+advisory if anything was released or deployed with it. For the evals, archive
+the federation rule or the service account in the Claude Console.
 
 ## Verifying releases
 
@@ -181,24 +191,28 @@ The `Evals` workflow (`evals.yml`) installs `@anthropic-ai/claude-code` with
 `npm ci --prefix tools/ci`, and that package runs an install script. The script
 cannot be skipped: with `--ignore-scripts` the package installs without its
 native binary and `claude --version` fails, so the workflow cannot use it. The
-`ANTHROPIC_API_KEY` is set as environment on the eval step only, so the install
-step never sees it. What limits the risk:
+job may ask GitHub for an identity token, and the install step runs without the
+two variables that such a request needs. What limits the risk:
 
 - **Exact pin.** `tools/ci/package.json` names one version, no range.
 - **Hash-pinned lockfile.** `tools/ci/package-lock.json` records the integrity
   hash of every package, and `npm ci` fails on a mismatch.
 - **Read-only permissions.** The workflow starts with `permissions: {}` and the
-  job holds `contents: read` only. Checkout does not persist credentials.
-- **Environment limited to `main`.** The key is a secret of the `evals`
-  environment, which only `main` can use, and it comes from a workspace with its
-  own spend limit.
+  job holds `contents: read` and `id-token: write`, which only lets it prove
+  its own identity. Checkout does not persist credentials.
+- **Environment limited to `main`.** The federation rule accepts only the
+  `evals` environment, which only `main` can use, and gives access to a
+  workspace with its own spend limit.
 - **One-day Dependabot cooldown.** A new version arrives as a reviewed pull
   request, not before a day has passed.
 
-**Residual risk.** The installed binary is the program that receives the key
-when it runs the evals, so a malicious release of that package would have the
-key. The controls above make that unlikely and bound the damage; they do not
-remove it.
+**Residual risk.** The installed binary is the program that receives the access
+token when it runs the evals, so a malicious release of that package would have
+access to that workspace until the token expires, about ten minutes after the
+job ends at most. Taking the variables away from the install step is a hurdle
+and not a wall, because an install script runs as the same user as the runner.
+The controls above make an attack unlikely and bound the damage; they do not
+remove the risk.
 
 **Revisit** when Anthropic changes how the package installs, for example by
 shipping the binary without an install script. Then switch the step to
