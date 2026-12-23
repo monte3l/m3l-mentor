@@ -144,12 +144,4 @@ export default defineConfig(
       "import-x/no-unresolved": "off",
     },
   },
-  {
-    // `fc.property`, `fc.assert` and friends through the default import are
-    // fast-check's documented style.
-    files: ["tools/fuzz/*.js"],
-    rules: {
-      "import-x/no-named-as-default-member": "off",
-    },
-  },
 );

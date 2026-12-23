@@ -36,7 +36,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { runHookCore, MAX_CONTEXT_CHARS } from "../../src/hooks/runtime.ts";
 import { postCompactHandler } from "../../src/hooks/handlers/post-compact.ts";
 import { postToolUseHandler } from "../../src/hooks/handlers/post-tool-use.ts";
@@ -273,8 +273,8 @@ const PARSERS = [
 
 describe("data file parsers: never throw, and accept their own output", () => {
   for (const { name, parse, pick, seeds, toJson = (v) => v } of PARSERS) {
-    it(`${name} returns a Parsed result on any JSON value, and is idempotent`, () => {
-      fc.assert(
+    it(`${name} returns a Parsed result on any JSON value, and is idempotent`, async () => {
+      await fc.assert(
         fc.property(parserInput(pick, seeds), (input) => {
           const result = parse(input);
           assertParsed(result);
@@ -469,8 +469,8 @@ describe("data file loaders: load a good file, reject a bad one with a typed err
 });
 
 describe("export bundles: parse, serialize and import", () => {
-  it("serializeBundle output parses back to the same bundle", () => {
-    fc.assert(
+  it("serializeBundle output parses back to the same bundle", async () => {
+    await fc.assert(
       fc.property(nearBundle, (input) => {
         const result = parseBundle(input);
         assertParsed(result);
