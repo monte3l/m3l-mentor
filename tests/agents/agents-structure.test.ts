@@ -127,6 +127,17 @@ describe("agent specifics", () => {
       expect(hasPhrase(body, needle), needle).toBe(true);
   });
 
+  test("docs-researcher allows both /engineering and /research paths on www.anthropic.com", () => {
+    const body = load("docs-researcher").body.replace(/\s+/g, " ");
+    const start = body.indexOf("Fetch only pages on");
+    const end = body.indexOf("Fetch nothing else");
+    expect(start, "allow sentence start").toBeGreaterThanOrEqual(0);
+    expect(end, "allow sentence end").toBeGreaterThan(start);
+    const sentence = body.slice(start, end);
+    for (const needle of ["www.anthropic.com", "/engineering", "/research"])
+      expect(sentence.includes(needle), needle).toBe(true);
+  });
+
   test("docs-researcher forbids fetching anything else", () => {
     expect(hasPhrase(load("docs-researcher").body, "Fetch nothing else")).toBe(
       true,
