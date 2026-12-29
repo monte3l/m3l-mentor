@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Read-only reviewer for this project's source changes. Applies the four-part quality checklist and SOLID checks to a diff. Use after writing or changing source code, before commit.
+description: Read-only reviewer for this project's source changes. Applies the quality checklist and SOLID checks to a diff. Use after writing or changing source code, before commit.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Agent
 model: claude-opus-5-5
@@ -32,7 +32,7 @@ honest gap lets the hub re-dispatch a scoped reviewer; a reconstructed opinion
 on something you did not read is worse than silence, because the hub will act
 on it.
 
-## Four-part checklist
+## Quality checklist
 
 1. **Structure & organization** — one responsibility per unit; decompose
    multi-purpose functions; no dead code.
@@ -71,8 +71,11 @@ on it.
   `process.argv[1]` is a decoded path, so it also never matches on a path with
   spaces or non-ASCII characters. Inline the helper: every hook carries its own copy of this guard block,
   so each one stays an independent entrypoint.
-- The package's `exports` map is the public contract — flag any change to it
-  as a semver event and check the Conventional Commit matches.
+- The public contract is the list under "Versioning policy" in the README: the
+  skill names, the plugin options, the export format and the guarantees in the
+  roadmap — flag any change to it as a semver event and check the Conventional
+  Commit matches. An exported TypeScript signature is not part of it, because
+  the package has no `main` or `exports`.
 - TSDoc on exported symbols.
 
 ## What findings look like
@@ -139,8 +142,8 @@ verdict.
 
 **Scope discipline.** A reviewer told to find gaps will always find some —
 resist it. Reserve **Must-fix** for issues that break correctness or violate a
-stated project invariant (the four-part checklist, SOLID, or the
-`exports`/ESM/`any` rules above); route preference and stylistic items to
+stated project invariant (the quality checklist, SOLID, or the
+contract/ESM/`any` rules above); route preference and stylistic items to
 **Nits** as explicitly optional. Don't manufacture findings to justify the
 pass: if the implementation is sound, say so plainly and let the Must-fix list
 be empty rather than padding it.

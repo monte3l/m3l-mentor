@@ -75,7 +75,7 @@ is part of the public contract.
 
 **Interface 6: the agents and the network.** `docs-researcher` has only the web
 fetch tool and is told to read pages on `code.claude.com`, `platform.claude.com`,
-`modelcontextprotocol.io` and `www.anthropic.com/engineering`. The first fetch of a
+`modelcontextprotocol.io`, and `www.anthropic.com` under `/engineering` and `/research`. The first fetch of a
 domain asks the learner for permission, because permission rules are not among
 what a plugin can carry ([Plugin security](https://code.claude.com/docs/en/plugins/security#understand-what-a-plugin-can-do)). This is the only network use in the plugin.
 

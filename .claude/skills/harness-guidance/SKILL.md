@@ -108,13 +108,13 @@ concern) — every other facet below is identical regardless of project kind.
 3. **Fan out five fixed facets in one message** — fixed, not derived per
    run, so sweeps stay comparable and the tracker stays diffable:
 
-   | Facet id                     | Emitted surface it validates                                         |
-   | ---------------------------- | -------------------------------------------------------------------- |
-   | `models-tiering`             | agent frontmatter `model`/`effort` fields                            |
-   | `cc-features-settings`       | `settings.json` shape, permissions, hook event coverage              |
-   | `agent-subagent-design`      | the 5 agents, tool grants, `disallowedTools`, the hub-and-spoke loop |
-   | `skills-context-engineering` | the skills, frontmatter, description length                          |
-   | `hooks-lifecycle`            | the 10 hooks, event names, matchers, the exit-code contract          |
+   | Facet id                     | Emitted surface it validates                                       |
+   | ---------------------------- | ------------------------------------------------------------------ |
+   | `models-tiering`             | agent frontmatter `model`/`effort` fields                          |
+   | `cc-features-settings`       | `settings.json` shape, permissions, hook event coverage            |
+   | `agent-subagent-design`      | the agents, tool grants, `disallowedTools`, the hub-and-spoke loop |
+   | `skills-context-engineering` | the skills, frontmatter, description length                        |
+   | `hooks-lifecycle`            | the hooks, event names, matchers, the exit-code contract           |
 
    Each brief carries: the facet row, Step 2's delta, the tracker's prior
    claims for that facet, the allowlist + GitHub caveat + date anchor, the

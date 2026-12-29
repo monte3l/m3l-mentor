@@ -10,7 +10,7 @@ call a real model, so they run under a cost cap, by hand or in CI.
 `.github/workflows/evals.yml` runs the suite every Monday and on demand
 (`gh workflow run evals.yml -f case='quiz-*'` runs a subset). It pins
 `--model claude-sonnet-5-5`, `--judge-model claude-haiku-5-5` and
-`--max-cost-usd 10` and `--threshold 0.66` (a case passes with 2 of its 3 runs, so one flaky run does not fail it); a full run of the 13 cases cost $1.71 (the weekly run of 2026-12-07). It uses no
+`--max-cost-usd 10` and `--threshold 0.66` (a case passes with 2 of its 3 runs, so one flaky run does not fail it); a full run of the 18 cases cost $2.29 (the weekly run of 2026-12-28). It uses no
 API key: the job signs in with GitHub's identity token (Workload Identity
 Federation), as [SECURITY.md](../SECURITY.md#secrets-and-credentials) explains.
 A failing case (exit 1) or a hit cost cap (exit 2) fails the run, and the
@@ -30,13 +30,13 @@ claude plugin eval . --trust-plugin --ablation none --max-cost-usd 5
   graders are `with-only` indicators, so those cases score only without the
   baseline.
 - `--max-cost-usd 5` stops before the next run starts once the list-price
-  estimate passes the cap, and exits with code 2 and partial results. A case run
-  costs roughly $0.20.
+  estimate passes the cap, and exits with code 2 and partial results. In the
+  weekly run of 2026-12-28 a case run cost $0.04 on average.
 - The exam cases list `Read` in `allowed_tools` so the skill can open its
   `references/` files. Without it a run is denied the read and the result says
   nothing about the skill's rules.
-- A run costs more for the exam cases than for the others, so a full run can
-  reach the `$5` cap before the last cases start. Run a subset with `--case`.
+- A full run stays under the `$5` cap at that price. To spend less, run a subset
+  with `--case`.
 - Needs Claude Code 2.1.269 or newer. Results go to `evals/results/`, which is
   git-ignored. Add `--case '<glob>'` to run a subset.
 

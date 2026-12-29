@@ -39,7 +39,8 @@ unless an agent is told to check these directly:
   mode's Step 2.
 - **Blog / news / engineering / research index pages** — enumerate directly:
   - `https://www.anthropic.com/news`
-  - `https://www.anthropic.com/engineering`
+  - `https://www.anthropic.com/engineering` (a list page; its articles
+    redirect from `/engineering/<name>` to `/research/<name>`)
   - `https://www.anthropic.com/research`
   - `https://claude.com/blog`
 

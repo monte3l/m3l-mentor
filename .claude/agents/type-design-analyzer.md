@@ -4,7 +4,7 @@ description: Read-only type-design reviewer. Rates the type design quality of ch
 tools: Read, Grep, Glob, Bash
 disallowedTools: Agent
 model: claude-opus-5-5
-effort: xhigh
+effort: medium
 maxTurns: 40
 color: orange
 ---
@@ -81,10 +81,12 @@ type State =
 - **Compile-time enforcement preferred over runtime.** A parse-then-validate
   pattern (e.g. a schema library narrowing to a branded type) is fine; bare
   `as BrandedType` casts are not — they bypass the invariant.
-- **The project's public entry points are the typed public contract**
-  (`package.json`'s `exports`/`main` field). Any type visible through those
-  entries is part of the semver surface — flag accidental re-exports of
-  internal shapes.
+- **No exported type is public contract by itself**, because the package has
+  no `main` or `exports`. The contract is the list under "Versioning policy"
+  in the README. Flag a type change as a semver event only when it changes the
+  plugin options or the export format, and flag an entry file
+  (`src/hooks/entry-*.ts`, `src/cli/mentor-state.ts`) that re-exports an
+  internal shape.
 
 ## What findings look like
 

@@ -248,7 +248,8 @@ docs and Anthropic's engineering posts, so allow these as well if you use it:
 
 These only let the web fetch tool read pages on those four official sites. The
 agent is told to fetch nothing else (on `www.anthropic.com` only the
-`/engineering` pages), but the domain prompt is the real guard: if a lookup
+`/engineering` and `/research` pages, because the engineering articles now
+redirect to `/research`), but the domain prompt is the real guard: if a lookup
 ever asks to fetch some other domain, deny it.
 
 ## Requirements
@@ -262,9 +263,9 @@ ever asks to fetch some other domain, deny it.
   read 2026-12-11. The hooks alone would need 2.1.207: they read the two
   settings through `CLAUDE_PLUGIN_OPTION_*`, and 2.1.207 is the first release
   whose [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
-  documents that variable (read 2026-11-25). Tested range as of 2026-12-11: the
+  documents that variable (read 2026-11-25). Tested range as of 2026-12-29: the
   seven manual checks ran on 2.1.327 (2026-11-19) and the eval suite last ran
-  on 2.1.337 (2026-12-07). Every other release from 2.1.323 on rests on the
+  on 2.1.355 (2026-12-28). Every other release from 2.1.323 on rests on the
   changelog and the docs alone. `claude plugin eval` needs 2.1.269 or newer.
 - **Node 22.18 or newer** on your `PATH`, because the hooks and the CLI run as
   `node src/...ts`. Node removes the types itself, so nothing is built. That
@@ -294,8 +295,8 @@ node tools/check-docs.mjs     # docs gate: doc-versus-code parity, links, anchor
 node scripts/doc-parity.mjs   # only the doc-versus-code parity checks
 ```
 
-The evals call a real model, so each case run costs about $0.20. Run them
-locally, with a cost cap. CI runs them weekly and on demand with pinned models
+The evals call a real model. A full run of the 18 cases cost $2.29 on
+2026-12-28, about $0.04 for each of its 54 case runs. Run them locally, with a cost cap. CI runs them weekly and on demand with pinned models
 and a $10 cap (`.github/workflows/evals.yml`):
 
 ```bash

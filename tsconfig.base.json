@@ -18,12 +18,10 @@
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
     "allowUnreachableCode": false,
-    // isolatedDeclarations stays out of the base config deliberately: the
-    // per-package build projects set it individually, but a tooling project
-    // that includes tests/ can't tolerate it (a test file re-exporting a
-    // fixture without an explicit return type is normal and fine). Promoting
-    // it here would fail typecheck on every test file rather than catch a
-    // real declaration-emit gap.
+    // isolatedDeclarations is deliberately not set: nothing is built or
+    // published as types, so there is no declaration emit to protect, and it
+    // would fail typecheck on a test file that exports a fixture without an
+    // explicit return type, which is normal and fine.
     //
     // noUnusedLocals / noUnusedParameters are deliberately NOT set:
     // @typescript-eslint/no-unused-vars already covers both at error level
