@@ -14,9 +14,11 @@ allowBuilds:
 
 # Supply-chain hardening (pnpm.io/supply-chain-security). minimumReleaseAge is
 # in minutes and already defaults to 1 day; stated here so the delay is
-# visible. trustPolicy: no-downgrade is deliberately not set: it rejects
-# lefthook@2.2.2 (see docs/research/typescript-refresh.md, pnpm hardening).
+# visible. trustPolicy: no-downgrade refuses a version published with weaker
+# evidence of origin than an earlier one, which is a sign of a package takeover
+# (see docs/research/typescript-refresh.md, pnpm supply-chain settings).
 minimumReleaseAge: 1440
+trustPolicy: no-downgrade
 
 # minimatch < 11.0.1 has a denial-of-service advisory (GHSA-g3hv-75wg-m249) and no
 # patched 10.x exists. ESLint and typescript-estree still pin ^10, so force 11;
