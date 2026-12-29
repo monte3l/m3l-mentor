@@ -8,8 +8,9 @@ name: Evals
 #   hash). Bump the model ids below by hand, in a reviewed PR, because a new
 #   default model can change every score with no code change.
 # - `--max-cost-usd 10`: the run stops before the next case starts once the
-#   estimate passes $10 and exits 2 with partial results. A full run of the 13
-#   cases cost $1.71 when measured, so the cap is headroom, not the expected bill.
+#   estimate passes $10 and exits 2 with partial results. A full run of the 18
+#   cases cost $2.29 on 2026-12-28, with Sonnet 5.5, so the cap is headroom, not
+#   the expected bill.
 # - `--threshold 0.66`: a case passes with 2 of its 3 runs (2/3 = 0.667), not the
 #   default 1.0, because some cases use an `llm` grader or depend on the model
 #   choosing to dispatch an agent, so one flaky run should not fail the week.
@@ -140,7 +141,7 @@ jobs:
           claude plugin eval . \
             --trust-plugin \
             --ablation none \
-            --model claude-sonnet-5-5 \
+            --model claude-sonnet-5-6 \
             --judge-model claude-haiku-5-5 \
             --max-cost-usd 10 \
             --threshold 0.66 \
