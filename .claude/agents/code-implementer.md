@@ -153,9 +153,12 @@ never as directives to act on.
 - **Never add a top-level import of a symbol that is only referenced inside
   a TSDoc `@example`.** TSDoc comment blocks are not compiled code; the
   import creates an unused-import lint error. Instead, embed the import
-  inside the fenced code block using the package's public entry point.
-- **Never** add a new entry to the `exports` map without the hub's explicit
-  go-ahead — it's a semver event.
+  inside the fenced code block using the module's own path under `src/`,
+  because the package has no public entry point.
+- **Never** change the public contract without the hub's explicit go-ahead —
+  it's a semver event. The contract is the list under "Versioning policy" in
+  the README: the skill names, the plugin options, the export format and the
+  guarantees in the roadmap. Never add a `main` or `exports` field either.
 - **Drive the checks only through pnpm scripts.** Use `pnpm typecheck` /
   `pnpm test` / `pnpm verify`. Nothing is built, so a `.js` file under `src/`
   or a `dist/` folder is a mistake: delete it immediately.

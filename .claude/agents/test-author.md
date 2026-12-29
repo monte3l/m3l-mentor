@@ -70,9 +70,10 @@ goal flips to green — the rest of the discipline below is identical.)
    `afterEach` — but **only** for collaborators your tests actually mock.
    **`vi.restoreAllMocks()` only undoes `vi.spyOn` spies — it does NOT clear
    a plain `vi.fn()` created inside a top-level `vi.mock(...)` factory.**
-   Leaving only `restoreAllMocks()` in `afterEach` lets that `vi.fn()`'s call
-   history and `mockImplementation` leak into the next test. When a test
-   file mocks any named export via `vi.mock()`, also call
+   Vitest 5 clears call history before each test (`clearMocks` is on by
+   default), but implementations stay, so with only `restoreAllMocks()` in
+   `afterEach` that `vi.fn()`'s `mockImplementation` leaks into the next
+   test. When a test file mocks any named export via `vi.mock()`, also call
    `vi.mocked(theExport).mockReset()` per mocked export in `afterEach`. Name
    tests by behavior.
 5. Parameterize with `test.each` when the same logic is exercised over many

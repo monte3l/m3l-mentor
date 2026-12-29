@@ -115,15 +115,18 @@ next step — don't arm auto-merge on a PR that can't merge.
 
 ### 11 — Decide the merge path
 
-- **CI is required and passing, and the change is low-risk** (docs, a
-  mechanical chore, a well-reviewed small fix): arm auto-merge
-  (`gh pr merge --auto --squash`) and move on — `finishing-work` picks up
-  once it actually merges.
-- **The change is substantive** (a new public symbol, a behavior change, a
-  breaking change): leave the PR open for human review. Report the PR URL
-  and stop here.
-- **CI is still running and the change is low-risk**: arm auto-merge anyway
-  — it fires the moment checks pass, no need to poll.
+Never merge or arm auto-merge without the user's explicit go-ahead for this
+PR: a merge to `main` is theirs to decide, and `watching-pr-checks` asks for
+the same reason.
+
+- **The change is low-risk** (docs, a mechanical chore, a well-reviewed small
+  fix): report the PR URL and the CI state, and ask whether to arm auto-merge
+  (`gh pr merge --auto --squash`). On a yes, arm it. It fires once the
+  required checks pass, so there is no need to wait for CI first or to poll,
+  and `finishing-work` picks up once it actually merges.
+- **The change is substantive** (a change to the public contract, a behavior
+  change, a breaking change): leave the PR open for human review. Report the
+  PR URL and stop here.
 
 ## Notes
 

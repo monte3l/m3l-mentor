@@ -106,10 +106,9 @@ Co-Authored-By: <exact model name from your environment> <noreply@anthropic.com>
 ```
 
 **Co-Authored-By footer**: include whenever Claude authored or substantially
-assisted the commit. Use the exact model name from the environment (e.g.,
-`Claude Sonnet 5.5`, `Claude Opus 5.5`) — never copy a model name from an example
-or template. The trailer is a provenance marker, not a legal authorship
-claim.
+assisted the commit. Use the exact model name from the environment; the
+examples below keep a placeholder, so there is no name to copy. The trailer is
+a provenance marker, not a legal authorship claim.
 
 **Signed-off-by footer (DCO)**: every commit must carry
 `Signed-off-by: <name> <email>` matching the author or committer email, or the
@@ -175,7 +174,7 @@ EventEmitter<TEventMap> to the public entry point.
 
 Three new named exports; no existing export changed.
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: <exact model name> <noreply@anthropic.com>
 ```
 
 ---
@@ -227,7 +226,7 @@ the durable fixes so later modules don't re-hit them.
 
 No src/, test, or exports-map changes; zero semver impact.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: <exact model name> <noreply@anthropic.com>
 ```
 
 ---
@@ -256,5 +255,5 @@ output/ holds run archives, not raw output; the old name was misleading.
 
 BREAKING CHANGE: Paths.outputDir removed; use archiveDir instead.
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: <exact model name> <noreply@anthropic.com>
 ```

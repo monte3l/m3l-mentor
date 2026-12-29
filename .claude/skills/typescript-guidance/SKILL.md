@@ -55,7 +55,7 @@ This skill has authority over **every TypeScript-facing file in the
 project** — `tsconfig.base.json`, `tsconfig.json`, `eslint.config.js`,
 `vitest.config.ts` (config **and** the testing approach itself, not just
 its config shape), `package.json`'s TypeScript-toolchain entries, packaging
-(`exports`, `check-exports.mjs`), and the toolchain steps in
+(this package has no `main` or `exports`), and the toolchain steps in
 `.github/workflows/*.yml`. An interview-derived emphasis (from
 `/customize`'s kind-to-facet table) tells this skill which facet to research
 **most deeply**, never which facets it may or may not touch. A facet with
@@ -143,7 +143,7 @@ conflict-resolution machinery for an existing value.
    | ---------------------------- | --------------------------------------------------------------------------------------- |
    | `compiler-config-flags`      | `tsconfig.base.json`, `tsconfig.json`                                                   |
    | `modules-esm-node-interop`   | `guard-ts-extension.mjs`, `guard-no-commonjs.mjs`, the `import-x/extensions` rule       |
-   | `packaging-declaration-emit` | `check-exports.mjs`, the `exports` map, `isolatedDeclarations`                          |
+   | `packaging-declaration-emit` | the packaging fields of `package.json`, the declaration options in `tsconfig.base.json` |
    | `lint-typing-rules`          | `eslint.config.js`'s preset composition                                                 |
    | `testing-language-features`  | `vitest.config.ts`, the coverage gate, the choice of runner and testing approach itself |
 
@@ -191,11 +191,11 @@ This mode ships no answers, only where to look and what to ask.
    - `package.json`'s `scripts`, `dependencies`, `devDependencies`, and
      `pnpm-workspace.yaml` (workspaces, `catalog`/`catalogs`) if present;
    - the resolved tsconfig chain — every `tsconfig*.json` following
-     `extends`, using `bin/lib/toolchain-rules.mjs`'s tsconfig-chain
+     `extends`, using `tools/lib/toolchain-rules.mjs`'s tsconfig-chain
      resolution if it exists rather than re-deriving the rules by hand;
    - lint/test/hygiene config — `eslint.config.*` (or `.eslintrc.*`),
      `vitest.config.ts` (or another runner's), `knip.json`;
-   - existing gates — run `node bin/check-toolchain.mjs` if present, and
+   - existing gates — run `node tools/check-toolchain.mjs` if present, and
      read `.groundwork/inventory.json` if present (its `toolchainGrade` and
      `toolchainConformance` are exactly this profile, already computed);
    - budget — count `.claude/agents/*.md`, `.claude/skills/*/`,
@@ -203,8 +203,8 @@ This mode ships no answers, only where to look and what to ask.
      `package.json`'s `scripts` keys if the project states a cap on any of
      them (`CLAUDE.md`, or an adoption report's cap table): with no room
      left, prefer a `verify-steps` gate over a new `package.json` script;
-   - verify-step wiring — `bin/lib/verify-steps.mjs` /
-     `bin/lib/verify-steps.packs.json`, or whatever gate runner exists.
+   - verify-step wiring — `tools/lib/verify-steps.mjs` /
+     `tools/lib/verify-steps.packs.json`, or whatever gate runner exists.
 
    Map every signal to the areas in `references/area-catalog.md`, which names
    the signals to look for and the questions to research per area and holds
@@ -256,7 +256,7 @@ already-pinned TypeScript is worse than recommending nothing, so name the
 incompatibility as a blocker instead. (Second-guessing a version the project
 already pinned is `research`'s territory, not this mode's.) When the
 project's scripts are at their cap, prefer a `verify-steps` gate
-(`["node", "bin/check-x.mjs"]`, no `package.json` script needed) over a new
+(`["node", "tools/check-x.mjs"]`, no `package.json` script needed) over a new
 script.
 
 ## Why this exists, separately from "how is our config wired"
