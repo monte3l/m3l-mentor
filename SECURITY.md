@@ -115,8 +115,19 @@ evals use whichever credential `claude` resolves on the maintainer's machine.
 
 **Storing.** A credential lives only in GitHub's secret store, or in the
 maintainer's password manager. It is never written to a file in the repository,
-a workflow log, an issue or a message. Secret scanning, push protection and
-Gitleaks refuse a commit that contains one.
+a workflow log, an issue or a message. Push protection refuses a push that
+contains a secret it recognises, and secret scanning reports one already in the
+history. Two workflows scan every pull request and every push to `main`, and the
+full history weekly:
+
+| Workflow                          | Scanner and configuration        | On `main`                                            |
+| --------------------------------- | -------------------------------- | ---------------------------------------------------- |
+| `gitleaks.yml`                    | Gitleaks, `.gitleaks.toml`       | A required check, so a finding blocks the merge      |
+| `secret-scan.yml` (`Secret scan`) | Betterleaks, `.betterleaks.toml` | Not required yet. A finding fails only its own check |
+
+`secret-scan.yml` downloads the Betterleaks release archive and checks it against
+a SHA-256 written in the workflow before it unpacks it. Dependabot does not read
+that pin, so the version and the digest are moved by hand, together.
 
 **Accessing.** A workflow gets a credential only by name, through `env:` or
 `with:` on the one step that needs it, and never through `secrets: inherit`. A

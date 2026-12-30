@@ -1,0 +1,18 @@
+# Two values the default rules take for secrets, each allowed only in its own file:
+# a made-up key that a test feeds to the signal extractor to prove it is never
+# stored, and the name of a design-token extension. The digest is the finding's
+# `match.fingerprint`, so neither text is repeated here.
+filter = '''
+(
+    attributes["path"] == "tests/internal/signals-guards.test.ts" &&
+    crypto.sha256(finding["secret"]) == "44c868f0ddbd94d25603e12a75bb506d9dda5f9404c7cca7164ff85b50301c2a"
+)
+||
+(
+    attributes["path"] == "design/source/lib/design-tokens.mjs" &&
+    crypto.sha256(finding["secret"]) == "18619aadebaafe462cd9db5eb381031ebe4b521aef3639df6f8760b874b030e8"
+)
+'''
+
+[extend]
+useDefault = true
