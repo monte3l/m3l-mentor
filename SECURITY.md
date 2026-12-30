@@ -92,12 +92,14 @@ The plugin's hooks and CLI store no credential and make no network call. The
 `docs-researcher` agent reads pages on `code.claude.com` through Claude Code's
 web fetch tool. These are the credentials the repository's automation uses.
 
-| Secret                                             | Scope                                                                                                                                                           | Reaches                                                                                                                                  |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `RELEASE_APP_CLIENT_ID`, `RELEASE_APP_PRIVATE_KEY` | Secrets of the `release` environment, limited to `main`, read by the token jobs of `release.yml`                                                                | A GitHub App, installed in every organization repository, that opens the release pull request, creates the tag and publishes the release |
-| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`    | Secrets of the `docs-cloudflare` environment, limited to `main`. No workflow reads them since this repository stopped publishing a docs site (tracker: M3L-298) | Nothing here. They are deleted with the environment                                                                                      |
-| `JANITOR_APP_CLIENT_ID`, `JANITOR_APP_PRIVATE_KEY` | Secrets of the `env-janitor` environment, limited to `main`, read by `environments.yml`                                                                         | A GitHub App that deletes stale deployment environments                                                                                  |
-| `GITLEAKS_LICENSE`                                 | Organization secret shared with this repository                                                                                                                 | A free license for the Gitleaks action. It reads nothing in the repository                                                               |
+| Secret                                                   | Scope                                                                                                                                                                               | Reaches                                                                                                                                                                                                                          |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RELEASE_APP_CLIENT_ID`, `RELEASE_APP_PRIVATE_KEY`       | Secrets of the `release` environment, limited to `main`, read by the token jobs of `release.yml`                                                                                    | A GitHub App, installed in every organization repository, that opens the release pull request, creates the tag and publishes the release                                                                                         |
+| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`          | Secrets of the `docs-cloudflare` environment, limited to `main`. No workflow reads them since this repository stopped publishing a docs site (tracker: M3L-298)                     | Nothing here. They are deleted with the environment                                                                                                                                                                              |
+| `JANITOR_APP_CLIENT_ID`, `JANITOR_APP_PRIVATE_KEY`       | Secrets of the `env-janitor` environment, limited to `main`, read by `environments.yml`                                                                                             | A GitHub App that deletes stale deployment environments                                                                                                                                                                          |
+| `DEPENDABOT_APP_CLIENT_ID`, `DEPENDABOT_APP_PRIVATE_KEY` | Organization Dependabot secrets, which only a run that Dependabot starts can read. `dependabot-automerge.yml` passes them to the shared `dependabot-merge.yml` in `monte3l/.github` | A GitHub App that approves a patch or minor Dependabot update and turns on auto-merge. The token it mints is limited to this repository with `contents: write`, `pull-requests: write` and `workflows: write`, and lasts an hour |
+| `SLACK_ALERTS_WEBHOOK_URL`                               | Secret of the `slack-alerts` environment, limited to `main`, read by `failure-notice.yml`                                                                                           | An incoming webhook that posts one line to a Slack channel when a workflow run on `main` fails or times out. It reads nothing                                                                                                    |
+| `GITLEAKS_LICENSE`                                       | Organization secret shared with this repository, read by `gitleaks.yml`                                                                                                             | A free license for the Gitleaks action. It reads nothing in the repository                                                                                                                                                       |
 
 **The evals hold no key.** `evals.yml` runs weekly and on demand, never on a
 pull request, and signs in to the Claude API with
@@ -129,18 +131,32 @@ full history weekly:
 a SHA-256 written in the workflow before it unpacks it. Dependabot does not read
 that pin, so the version and the digest are moved by hand, together.
 
-**Accessing.** A workflow gets a credential only by name, through `env:` or
-`with:` on the one step that needs it, and never through `secrets: inherit`. A
-pull request workflow gets none, except the Gitleaks license.
+**Accessing.** A workflow gets a credential only by name, and never through
+`secrets: inherit`: through `env:` or `with:` on the one step that needs it, or
+through `secrets:` on the job that calls a shared workflow. Two pull request
+workflows name a stored secret: `gitleaks.yml` the Gitleaks license, and
+`dependabot-automerge.yml` the Dependabot App keys, which it uses without
+checking out code. A pull request from a fork gets no stored secret. No workflow
+uses `pull_request_target`. `failure-notice.yml` is the one `workflow_run`: it
+has no checkout and no action, passes event data to its script only through
+`env:`, and skips a run from a fork.
+
+The `GITHUB_TOKEN` of a pull request workflow is read-only, with two exceptions.
+`labeler.yml` holds `pull-requests: write` and checks out no code.
+`osv-scanner.yml` holds `security-events: write` to upload its results, and only
+scans the files of the pull request.
 
 **Rotating.** Each GitHub App's private key is rotated
 at least once a year, and the Gitleaks license is renewed annually. The old value
 is revoked when the new one is in place. GitHub shows no expiry date for the App
-keys, so they are rotated by hand, with `bin/env-secrets.sh set NAME` in
-`monte3l/.github`, which writes a key to the environment of every repository that
-has one. The App keys were
-last rotated on 2026-12-01 and are next due on 2027-12-01. The evals have
-nothing to rotate.
+keys, so they are rotated by hand. For the release and janitor Apps that is
+`bin/env-secrets.sh set NAME` in `monte3l/.github`, which writes a key to the
+environment of every repository that has one. Those two keys were last rotated on
+2026-12-01 and are next due on 2027-12-01. An owner stores the Dependabot App's
+key in the organization's Dependabot secrets, which that script does not write.
+No one can start that workflow by hand, so the next Dependabot pull request
+proves the new key, and the old one is deleted after that. The evals have nothing
+to rotate.
 
 **If one is exposed.** Revoke it first, then rotate it, check the workflow runs
 and the provider's audit log for use, and clean up the history. Publish an

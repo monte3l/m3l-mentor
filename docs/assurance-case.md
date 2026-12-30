@@ -48,7 +48,7 @@ The architecture is in [Architecture](architecture.md).
 | The state store and `import`               | Files in the data directory and a bundle the learner picks | Parsed and validated against a schema before use. Writes are atomic, and an unreadable file is reported, not trusted                                                                     |
 | The CLI arguments                          | Command-line values from a skill                           | The data directory must be an absolute path. Values from the learner are single-quoted by the skill and validated by the CLI                                                             |
 | The `docs-researcher` agent                | Pages on `code.claude.com`                                 | Read-only tool, fetched text treated as data, and the domain prompt is the permission guard                                                                                              |
-| CI workflows                               | Pull request branches and metadata                         | Read-only tokens, event values passed through `env:`                                                                                                                                     |
+| CI workflows                               | Pull request branches and metadata                         | Read-only tokens with the exceptions under [Trust boundaries](#trust-boundaries), event values passed through `env:`                                                                     |
 
 ## Trust boundaries
 
@@ -67,8 +67,18 @@ The architecture is in [Architecture](architecture.md).
 5. **Contributor to `main`.** The ruleset needs signed commits, a code-owner
    approval from someone other than the author, resolved review threads and the
    required checks.
-6. **CI to credentials.** No workflow uses `pull_request_target` or
-   `workflow_run`. Pull request workflows hold read-only tokens.
+6. **CI to credentials.** No workflow uses `pull_request_target`.
+   `failure-notice.yml` is the one `workflow_run`: it has no checkout and no
+   action, passes event data to its script only through `env:`, and skips a run
+   from a fork. A pull request from a fork gets a read-only token and no stored
+   secret. Pull request workflows hold a read-only `GITHUB_TOKEN`, with two
+   exceptions: `labeler.yml` has `pull-requests: write` and checks out no code,
+   and `osv-scanner.yml` has `security-events: write` to upload its results and
+   only scans the files of the pull request. Two of them name a stored secret:
+   `gitleaks.yml` the Gitleaks license, and `dependabot-automerge.yml` the
+   Dependabot App keys, which only a run that Dependabot starts can read. It mints
+   a token with them that can approve and merge in this repository, and checks out
+   no code.
 
 ## Secure design principles applied
 
