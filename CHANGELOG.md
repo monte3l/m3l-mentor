@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.1](https://github.com/monte3l/m3l-mentor/compare/m3l-mentor--v2.3.0...m3l-mentor--v2.3.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* let the docs researcher follow Anthropic's moved articles ([#217](https://github.com/monte3l/m3l-mentor/issues/217)) ([c1f9b01](https://github.com/monte3l/m3l-mentor/commit/c1f9b01ad98854d27bb441291a8faa7667c89f9f))
+
 ## [2.3.0](https://github.com/monte3l/m3l-mentor/compare/m3l-mentor--v2.2.0...m3l-mentor--v2.3.0) (2026-12-16)
 
 
