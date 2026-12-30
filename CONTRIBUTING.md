@@ -55,11 +55,11 @@ claude plugin install m3l-mentor@monte3l --scope local
 
 To run your checkout instead, start a session with `claude --plugin-dir .`.
 
-| When                                           | What runs                                                                                                                                                                                                                                                                                                                                        |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Before you push                                | `pnpm verify`, which runs every gate below in one command                                                                                                                                                                                                                                                                                        |
-| On every pull request and every push to `main` | The `CI` workflow runs the format, lint, typecheck, build and test lanes with the coverage gate, and a `Plugin` lane that checks `plugin.json` against the GitHub repository (change the description or the topics on GitHub first). CodeQL, Dependency Review, Gitleaks, REUSE, ScanCode, actionlint, zizmor, DCO and commit lint run beside it |
-| Weekly and on demand, never on a pull request  | `claude plugin eval` (`evals.yml`), because it calls a real model and costs money. It runs with pinned models and `--max-cost-usd 10`. Run it by hand with `--max-cost-usd` too                                                                                                                                                                  |
+| When                                           | What runs                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Before you push                                | `pnpm verify`, which runs every gate below in one command                                                                                                                                                                                                                                                                                                     |
+| On every pull request and every push to `main` | The `CI` workflow runs the format, lint, typecheck, build and test lanes with the coverage gate, and a `Plugin` lane that checks `plugin.json` against the GitHub repository (change the description or the topics on GitHub first). CodeQL, Dependency Review, Gitleaks, Secret scan, REUSE, ScanCode, actionlint, zizmor, DCO and commit lint run beside it |
+| Weekly and on demand, never on a pull request  | `claude plugin eval` (`evals.yml`), because it calls a real model and costs money. It runs with pinned models and `--max-cost-usd 10`. Run it by hand with `--max-cost-usd` too                                                                                                                                                                               |
 
 ## Dependencies
 
@@ -67,9 +67,10 @@ The hooks and the CLI use no runtime package. The development packages are
 pinned by `pnpm-lock.yaml`, and the pinned Claude Code CLI in `tools/ci/` and the
 fast-check fuzz tests in `tools/fuzz/` by their own lockfiles, installed with
 `npm ci --ignore-scripts`. Every GitHub Action is pinned by commit SHA, and a
-repository setting allows only a short list of them. Dependabot proposes Action
-pin bumps weekly, and bumps for the `tools/ci/` and `tools/fuzz/` lockfiles
-after a cooldown, and Dependency Review fails a
+repository setting allows only a short list of them. The Betterleaks scanner in
+`secret-scan.yml` is pinned by version and SHA-256, and moved by hand.
+Dependabot proposes Action pin bumps weekly, and bumps for the `tools/ci/` and
+`tools/fuzz/` lockfiles after a cooldown, and Dependency Review fails a
 pull request that adds a high-severity vulnerability or a license outside the
 allow list (see [`SECURITY.md`](SECURITY.md)). Adding a runtime dependency needs
 a reason in the pull request and the maintainer's agreement, because having none
