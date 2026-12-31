@@ -99,7 +99,7 @@ web fetch tool. These are the credentials the repository's automation uses.
 | `JANITOR_APP_CLIENT_ID`, `JANITOR_APP_PRIVATE_KEY`       | Secrets of the `env-janitor` environment, limited to `main`, read by `environments.yml`                                                                                             | A GitHub App that deletes stale deployment environments                                                                                                                                                                          |
 | `DEPENDABOT_APP_CLIENT_ID`, `DEPENDABOT_APP_PRIVATE_KEY` | Organization Dependabot secrets, which only a run that Dependabot starts can read. `dependabot-automerge.yml` passes them to the shared `dependabot-merge.yml` in `monte3l/.github` | A GitHub App that approves a patch or minor Dependabot update and turns on auto-merge. The token it mints is limited to this repository with `contents: write`, `pull-requests: write` and `workflows: write`, and lasts an hour |
 | `SLACK_ALERTS_WEBHOOK_URL`                               | Secret of the `slack-alerts` environment, limited to `main`, read by `failure-notice.yml`                                                                                           | An incoming webhook that posts one line to a Slack channel when a workflow run on `main` fails or times out. It reads nothing                                                                                                    |
-| `GITLEAKS_LICENSE`                                       | Organization secret shared with this repository, read by `gitleaks.yml`                                                                                                             | A free license for the Gitleaks action. It reads nothing in the repository                                                                                                                                                       |
+| `GITLEAKS_LICENSE`                                       | Organization secret shared with this repository. No workflow here reads it since Betterleaks became the only scanner (tracker: M3L-285)                                             | Nothing here. It is a free license for a scanner this repository no longer runs, and it exists until the organization deletes it                                                                                                 |
 
 **The evals hold no key.** `evals.yml` runs weekly and on demand, never on a
 pull request, and signs in to the Claude API with
@@ -119,13 +119,10 @@ evals use whichever credential `claude` resolves on the maintainer's machine.
 maintainer's password manager. It is never written to a file in the repository,
 a workflow log, an issue or a message. Push protection refuses a push that
 contains a secret it recognises, and secret scanning reports one already in the
-history. Two workflows scan every pull request and every push to `main`, and the
-full history weekly:
-
-| Workflow                          | Scanner and configuration        | On `main`                                            |
-| --------------------------------- | -------------------------------- | ---------------------------------------------------- |
-| `gitleaks.yml`                    | Gitleaks, `.gitleaks.toml`       | A required check, so a finding blocks the merge      |
-| `secret-scan.yml` (`Secret scan`) | Betterleaks, `.betterleaks.toml` | Not required yet. A finding fails only its own check |
+history. `secret-scan.yml` runs Betterleaks, configured in `.betterleaks.toml`,
+on every pull request and every push to `main`, and on the full history weekly.
+Its `Secret scan` check is required on `main`, so a finding blocks the merge. The
+scan needs no secret.
 
 `secret-scan.yml` downloads the Betterleaks release archive and checks it against
 a SHA-256 written in the workflow before it unpacks it. Dependabot does not read
@@ -133,13 +130,12 @@ that pin, so the version and the digest are moved by hand, together.
 
 **Accessing.** A workflow gets a credential only by name, and never through
 `secrets: inherit`: through `env:` or `with:` on the one step that needs it, or
-through `secrets:` on the job that calls a shared workflow. Two pull request
-workflows name a stored secret: `gitleaks.yml` the Gitleaks license, and
-`dependabot-automerge.yml` the Dependabot App keys, which it uses without
-checking out code. A pull request from a fork gets no stored secret. No workflow
-uses `pull_request_target`. `failure-notice.yml` is the one `workflow_run`: it
-has no checkout and no action, passes event data to its script only through
-`env:`, and skips a run from a fork.
+through `secrets:` on the job that calls a shared workflow. One pull request
+workflow names a stored secret: `dependabot-automerge.yml` names the Dependabot
+App keys, which it uses without checking out code. A pull request from a fork
+gets no stored secret. No workflow uses `pull_request_target`.
+`failure-notice.yml` is the one `workflow_run`: it has no checkout and no action,
+passes event data to its script only through `env:`, and skips a run from a fork.
 
 The `GITHUB_TOKEN` of a pull request workflow is read-only, with two exceptions.
 `labeler.yml` holds `pull-requests: write` and checks out no code.
@@ -147,11 +143,12 @@ The `GITHUB_TOKEN` of a pull request workflow is read-only, with two exceptions.
 scans the files of the pull request.
 
 **Rotating.** Each GitHub App's private key is rotated
-at least once a year, and the Gitleaks license is renewed annually. The old value
-is revoked when the new one is in place. GitHub shows no expiry date for the App
-keys, so they are rotated by hand. For the release and janitor Apps that is
-`bin/env-secrets.sh set NAME` in `monte3l/.github`, which writes a key to the
-environment of every repository that has one. Those two keys were last rotated on
+at least once a year. The old value is revoked when the new one is in place.
+`GITLEAKS_LICENSE` is deleted, not renewed, because no workflow here uses it.
+GitHub shows no expiry date for the App keys, so they are rotated by hand.
+For the release and janitor Apps that is `bin/env-secrets.sh set NAME` in
+`monte3l/.github`, which writes a key to the environment of every repository that
+has one. Those two keys were last rotated on
 2026-12-01 and are next due on 2027-12-01. An owner stores the Dependabot App's
 key in the organization's Dependabot secrets, which that script does not write.
 No one can start that workflow by hand, so the next Dependabot pull request
