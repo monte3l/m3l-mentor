@@ -55,18 +55,20 @@ claude plugin install m3l-mentor@monte3l --scope local
 
 To run your checkout instead, start a session with `claude --plugin-dir .`.
 
-| When                                           | What runs                                                                                                                                                                                                                                                                                                                                                         |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Before you push                                | `pnpm verify`, which runs every gate below in one command                                                                                                                                                                                                                                                                                                         |
-| On every pull request and every push to `main` | The `CI` workflow runs the format, lint, typecheck, build and test lanes with the coverage gate, and a `Plugin` lane that checks `plugin.json` against the GitHub repository (change the description or the topics on GitHub first). CodeQL, Dependency Review, Secret scan (Betterleaks), REUSE, ScanCode, actionlint, zizmor, DCO and commit lint run beside it |
-| Weekly and on demand, never on a pull request  | `claude plugin eval` (`evals.yml`), because it calls a real model and costs money. It runs with pinned models and `--max-cost-usd 10`. Run it by hand with `--max-cost-usd` too                                                                                                                                                                                   |
+| When                                           | What runs                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Before you push                                | `pnpm verify`, which runs every gate below in one command                                                                                                                                                                                                                                                                                                                                                                                       |
+| On every pull request and every push to `main` | The `CI` workflow runs the format, lint, typecheck, build and test lanes with the coverage gate, and a `Plugin` lane that checks `plugin.json` against the GitHub repository (change the description or the topics on GitHub first). CodeQL, Secret scan (Betterleaks), OSV-Scanner, REUSE and ScanCode run beside it. Dependency Review, DCO and commit lint run on pull requests only, and actionlint and zizmor only when a workflow changes |
+| Weekly and on demand, never on a pull request  | `claude plugin eval` (`evals.yml`), because it calls a real model and costs money. It runs with pinned models and `--max-cost-usd 10`. Run it by hand with `--max-cost-usd` too                                                                                                                                                                                                                                                                 |
 
 ## Dependencies
 
 The hooks and the CLI use no runtime package. The development packages are
 pinned by `pnpm-lock.yaml`, and the pinned Claude Code CLI in `tools/ci/` and the
 fast-check fuzz tests in `tools/fuzz/` by their own lockfiles, installed with
-`npm ci --ignore-scripts`. Every GitHub Action is pinned by commit SHA, and a
+`npm ci`. Only `tools/fuzz/` adds `--ignore-scripts`, because Claude Code needs
+its install script (see [`SECURITY.md`](SECURITY.md#accepted-ci-install-script)).
+Every GitHub Action is pinned by commit SHA, and a
 repository setting allows only a short list of them. The Betterleaks scanner in
 `secret-scan.yml` is pinned by version and SHA-256, and moved by hand.
 Dependabot proposes Action pin bumps weekly, and bumps for the `tools/ci/` and
@@ -85,7 +87,8 @@ is part of why the plugin is safe to install.
    the export format also updates the README tables, which the docs check
    compares with the code.
 4. Resolve every review thread. A pull request merges when its required checks
-   pass and a code owner other than its author approves it.
+   pass, CodeQL reports no new serious alert, and someone other than its author
+   approves it. The auto-merge App approves a patch or minor Dependabot update.
 
 Markdown here follows m3l-design: bold, never italics, and tables for tabular
 data. The docs are the Markdown in this repository, starting from the
@@ -108,18 +111,19 @@ Releases follow Semantic Versioning, and the contract is defined under
 
 ## Releasing
 
-Releases are automatic. Only a collaborator merges, and a tag cannot be moved or
-deleted once it exists (the org tags ruleset), so review the release pull
-request before you merge it.
+Releases are automatic. Only a collaborator merges the release pull request, and
+a tag cannot be moved or deleted once it exists (the org tags ruleset), so review
+the release pull request before you merge it.
 
 1. Write Conventional Commits. `fix:` is a patch, `feat:` a minor, and `!` or a
    `BREAKING CHANGE:` footer a major. The `Commit lint` check fails a pull
-   request whose title or commits do not parse. Merge with a merge commit, never
-   a squash, so every commit reaches the release notes.
+   request whose title or commits do not parse. The `main` merge queue squashes
+   each pull request into one commit. That commit takes the pull request title, or
+   the title of its only commit, so write both for the release notes.
 2. On every merge to `main`, the `Release` workflow opens or updates one release
    pull request. It bumps `version` in `.claude-plugin/plugin.json` and
    `package.json` and writes the new section of `CHANGELOG.md`. Review both,
-   then merge it with a merge commit.
+   then add it to the merge queue like any other pull request.
 3. Merging it tags `m3l-mentor--vX.Y.Z` and creates the GitHub release as
    a draft with that changelog section as its notes. The workflow builds the
    tarball from the tagged commit, after checking that it is on `main`, and then
