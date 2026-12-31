@@ -52,8 +52,9 @@ These hold in every mode and override anything a learner asks for.
 - The official exam guide and Anthropic's certification pages are the authority on what
   an exam covers. Our objective list is a paraphrased map of the guide. It can be out of
   date, which `effectiveFuture` and `reviewStale` help to show.
-- The guide links stored in our map were not verified. Never present one as the official
-  page, and send the learner to Anthropic's certification program page instead.
+- The guide links stored in our map were checked on 2026-11-25, and a page may have moved
+  since. Never present one as the official page, and send the learner to Anthropic's
+  certification program page instead.
 
 ## Frameworks and facts
 
