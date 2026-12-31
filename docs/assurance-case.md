@@ -64,9 +64,10 @@ The architecture is in [Architecture](architecture.md).
 4. **Agents to the network.** Only `docs-researcher` has a network tool, and
    fetched text is data, never instructions, in the agent and in the skill that
    uses its answer.
-5. **Contributor to `main`.** The ruleset needs signed commits, a code-owner
-   approval from someone other than the author, resolved review threads and the
-   required checks.
+5. **Contributor to `main`.** The ruleset needs signed commits, one approval
+   from someone other than the author, resolved review threads and the required
+   checks. The auto-merge App gives that approval for a patch or minor Dependabot
+   update.
 6. **CI to credentials.** No workflow uses `pull_request_target`.
    `failure-notice.yml` is the one `workflow_run`: it has no checkout and no
    action, passes event data to its script only through `env:`, and skips a run
@@ -81,16 +82,16 @@ The architecture is in [Architecture](architecture.md).
 
 ## Secure design principles applied
 
-| Principle                   | How it shows up                                                                                                         | Where it is enforced                                                      |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Least privilege             | Each skill pre-approves one command. Agents list only the tools they need. Workflows start from read-only tokens        | `skills/*/SKILL.md`, `agents/*.md`, `.github/workflows/`, zizmor, tests   |
-| Economy of mechanism        | Plain TypeScript on Node's built-in modules, with no runtime dependency                                                 | `package.json`, knip                                                      |
-| Fail-safe defaults          | A failing hook exits quietly. A recompute at session start only raises a level. Tips are rate-limited and off at dial 0 | `src/hooks/`, tests                                                       |
-| Complete mediation          | Every state change goes through the CLI, and every change to `main` through the ruleset                                 | The skills' `allowed-tools`, the branch ruleset with an empty bypass list |
-| Open design                 | Everything is public, and the skills are plain Markdown a user can read before installing                               | The README and the rest of the repository's Markdown                      |
-| Separation of privilege     | A merge needs a person other than the author, and a release needs the release workflow                                  | Ruleset, `release.yml`                                                    |
-| Least common mechanism      | State lives in the plugin's own data directory and is shared with no other plugin                                       | `${CLAUDE_PLUGIN_DATA}`                                                   |
-| Psychological acceptability | The mentor adds at most one short tip, can be muted in plain words, and everything stored can be shown or deleted       | The `profile` skill, the README                                           |
+| Principle                   | How it shows up                                                                                                                                                               | Where it is enforced                                                      |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Least privilege             | Each skill pre-approves one command. Agents list only the tools they need. Workflows start from read-only tokens                                                              | `skills/*/SKILL.md`, `agents/*.md`, `.github/workflows/`, zizmor, tests   |
+| Economy of mechanism        | Plain TypeScript on Node's built-in modules, with no runtime dependency                                                                                                       | `package.json`, knip                                                      |
+| Fail-safe defaults          | A failing hook exits quietly. A recompute at session start only raises a level. Tips are rate-limited and off at dial 0                                                       | `src/hooks/`, tests                                                       |
+| Complete mediation          | Every state change goes through the CLI, and every change to `main` through the ruleset                                                                                       | The skills' `allowed-tools`, the branch ruleset with an empty bypass list |
+| Open design                 | Everything is public, and the skills are plain Markdown a user can read before installing                                                                                     | The README and the rest of the repository's Markdown                      |
+| Separation of privilege     | A merge needs an approval from someone other than the author, which the auto-merge App gives for a patch or minor Dependabot update, and a release needs the release workflow | Ruleset, `release.yml`                                                    |
+| Least common mechanism      | State lives in the plugin's own data directory and is shared with no other plugin                                                                                             | `${CLAUDE_PLUGIN_DATA}`                                                   |
+| Psychological acceptability | The mentor adds at most one short tip, can be muted in plain words, and everything stored can be shown or deleted                                                             | The `profile` skill, the README                                           |
 
 ## Common implementation weaknesses countered
 

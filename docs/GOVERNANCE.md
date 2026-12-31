@@ -3,7 +3,8 @@
 **In short:** one maintainer makes the decisions on this project. What keeps
 that safe is process, not trust: every change, the maintainer's own included,
 goes through the same required checks, signed commits and a review by someone
-other than its author before it reaches `main`.
+other than its author before it reaches `main`. For a patch or minor Dependabot
+update, the auto-merge App gives that review.
 
 The model is a single maintainer with final say, sometimes called a BDFL
 (Benevolent Dictator For Life). There is no committee and no vote. This page
@@ -18,9 +19,11 @@ to take a concern. It may tighten those rules but never loosens them.
 ## Decision-making
 
 - **Day-to-day changes** (fixes, docs, dependency bumps) are proposed as a pull
-  request. The `main` ruleset needs a code-owner approval from someone other
-  than the author, approval of the last push, resolved review threads and the
-  required checks. The empty bypass list means nobody can skip any of it.
+  request. The `main` ruleset needs one approval from someone other than the
+  author, approval of the last push by someone other than its pusher, resolved
+  review threads and the required checks. The auto-merge App gives that approval
+  for a patch or minor Dependabot update, and a major one waits for an owner.
+  The empty bypass list means nobody can skip any of it.
 - **Changes to the contract** (the skill names, the plugin options, or the
   export format, see
   [Versioning policy](../README.md#versioning-policy)) should be discussed in an
@@ -40,10 +43,8 @@ to take a concern. It may tighten those rules but never loosens them.
 | **Contributor**               | Anyone who opens an issue or a pull request                                | Follows [`CONTRIBUTING.md`](../CONTRIBUTING.md). Has no merge or release authority                                                    |
 
 The two organization owners are the only people with access to sensitive
-resources: the repository settings and `main` ruleset, the release GitHub App
-credentials and the organization-level `GITLEAKS_LICENSE`, which no workflow
-here reads any more and which exists until it is deleted. The full list of those
-credentials is in
+resources: the repository settings and `main` ruleset, and the credentials the
+automation uses. The full list of those credentials is in
 [`SECURITY.md`](../SECURITY.md#secrets-and-credentials). There is no other
 collaborator. This list is updated in the same pull request that changes who
 has access.
@@ -114,6 +115,7 @@ that enri3l wrote. An App opened the other 45: giulmonte approved 16 of them
 all 137, but an App pull request that enri3l approves for their own release has
 no second human reviewer in effect. Counting only the pull requests a second
 person approved, the share is 108 of 137 (79%), still above the 50% the
-criterion asks for.
+criterion asks for. Since 2026-12-07 the auto-merge App approves patch and minor
+Dependabot updates, so one of those can merge with no human reviewer.
 
 This is why the Silver badge, not Gold, is the target.
