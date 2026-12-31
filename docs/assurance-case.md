@@ -74,11 +74,10 @@ The architecture is in [Architecture](architecture.md).
    secret. Pull request workflows hold a read-only `GITHUB_TOKEN`, with two
    exceptions: `labeler.yml` has `pull-requests: write` and checks out no code,
    and `osv-scanner.yml` has `security-events: write` to upload its results and
-   only scans the files of the pull request. Two of them name a stored secret:
-   `gitleaks.yml` the Gitleaks license, and `dependabot-automerge.yml` the
-   Dependabot App keys, which only a run that Dependabot starts can read. It mints
-   a token with them that can approve and merge in this repository, and checks out
-   no code.
+   only scans the files of the pull request. One of them names a stored secret:
+   `dependabot-automerge.yml` names the Dependabot App keys, which only a run that
+   Dependabot starts can read. It mints a token with them that can approve and
+   merge in this repository, and checks out no code.
 
 ## Secure design principles applied
 
@@ -95,17 +94,17 @@ The architecture is in [Architecture](architecture.md).
 
 ## Common implementation weaknesses countered
 
-| Weakness                                     | Counter                                                                                                                                                                                                               | Where                                                        |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| CWE-200 information exposure                 | Only feature names from a fixed allowlist are stored. The extractor never reads tool output and returns no part of the payload                                                                                        | `src/internal/signals.ts`, its tests                         |
-| CWE-20 improper input validation             | Hook payloads, state files and import bundles are validated, and the CLI rejects relative paths and bad values                                                                                                        | `src/internal/schema.ts`, `src/cli/`, tests                  |
-| CWE-78 and CWE-94 command and code injection | No shell and no `eval` in the hooks or CLI. Learner text is single-quoted in skill commands. Workflows use `env:`                                                                                                     | Skill tests, zizmor, CodeQL                                  |
-| CWE-22 path traversal                        | The data directory must be absolute, and project exclusion matches normalised absolute paths and their real paths                                                                                                     | `src/cli/`, `src/internal/paths.ts`, tests                   |
-| CWE-367 time-of-check to time-of-use         | Reads do not stat first, writes are atomic (temporary file, then rename), and every write takes a short data-directory lock                                                                                           | `src/internal/fs-atomic.ts`, `lock.ts`, CodeQL               |
-| CWE-77 prompt injection through fetched text | Fetched pages and agent answers are data, never instructions, and the skills say so                                                                                                                                   | `agents/docs-researcher.md`, the skills' tests               |
-| CWE-798 hard-coded credentials               | Secret scanning and push protection, with Gitleaks and Betterleaks on every push and pull request to `main`, and weekly                                                                                               | `gitleaks.yml` and `secret-scan.yml` in `.github/workflows/` |
-| CWE-1357 untrusted components                | Actions are pinned by commit SHA and the npm CI tools by lockfile hash, and Dependabot proposes bumps (after a cooldown for the tool lockfiles). The Betterleaks archive is pinned by a SHA-256 that is moved by hand | `.github/dependabot.yml`, `secret-scan.yml`, Scorecard       |
-| CWE-829 inclusion of untrusted functionality | A repository setting allows only listed actions and requires SHA pins                                                                                                                                                 | Actions permissions                                          |
+| Weakness                                     | Counter                                                                                                                                                                                                               | Where                                                  |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| CWE-200 information exposure                 | Only feature names from a fixed allowlist are stored. The extractor never reads tool output and returns no part of the payload                                                                                        | `src/internal/signals.ts`, its tests                   |
+| CWE-20 improper input validation             | Hook payloads, state files and import bundles are validated, and the CLI rejects relative paths and bad values                                                                                                        | `src/internal/schema.ts`, `src/cli/`, tests            |
+| CWE-78 and CWE-94 command and code injection | No shell and no `eval` in the hooks or CLI. Learner text is single-quoted in skill commands. Workflows use `env:`                                                                                                     | Skill tests, zizmor, CodeQL                            |
+| CWE-22 path traversal                        | The data directory must be absolute, and project exclusion matches normalised absolute paths and their real paths                                                                                                     | `src/cli/`, `src/internal/paths.ts`, tests             |
+| CWE-367 time-of-check to time-of-use         | Reads do not stat first, writes are atomic (temporary file, then rename), and every write takes a short data-directory lock                                                                                           | `src/internal/fs-atomic.ts`, `lock.ts`, CodeQL         |
+| CWE-77 prompt injection through fetched text | Fetched pages and agent answers are data, never instructions, and the skills say so                                                                                                                                   | `agents/docs-researcher.md`, the skills' tests         |
+| CWE-798 hard-coded credentials               | Secret scanning and push protection, with Betterleaks on every push and pull request to `main`, and weekly                                                                                                            | `.github/workflows/secret-scan.yml`                    |
+| CWE-1357 untrusted components                | Actions are pinned by commit SHA and the npm CI tools by lockfile hash, and Dependabot proposes bumps (after a cooldown for the tool lockfiles). The Betterleaks archive is pinned by a SHA-256 that is moved by hand | `.github/dependabot.yml`, `secret-scan.yml`, Scorecard |
+| CWE-829 inclusion of untrusted functionality | A repository setting allows only listed actions and requires SHA pins                                                                                                                                                 | Actions permissions                                    |
 
 ## Residual risks
 
