@@ -88,7 +88,10 @@ is part of why the plugin is safe to install.
    compares with the code.
 4. Resolve every review thread. A pull request merges when its required checks
    pass, CodeQL reports no new serious alert, and someone other than its author
-   approves it. The auto-merge App approves a patch or minor Dependabot update.
+   approves it. The auto-merge App approves a patch or minor Dependabot update,
+   except one to a
+   [sensitive tool or folder](https://github.com/monte3l/.github/blob/main/blueprint/README.md#dependabot-auto-merge),
+   which waits for an owner.
 
 Markdown here follows m3l-design: bold, never italics, and tables for tabular
 data. The docs are the Markdown in this repository, starting from the

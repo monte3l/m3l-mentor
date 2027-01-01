@@ -22,9 +22,10 @@ updates:
 
   # tools/ci/ pins the Claude Code version ci.yml's plugin lane installs. A
   # bump can change what `claude plugin validate --strict` reports, so it
-  # arrives as a PR with a one-day cooldown. The auto-merge App approves a patch
-  # or minor bump, so it can merge with no human review once the required checks
-  # pass. A major one waits for an owner.
+  # arrives as a PR with a one-day cooldown. Claude Code is a sensitive tool, so
+  # the auto-merge App approves no bump to it: a patch or minor one waits for an
+  # owner, like a major one. The sensitive tools and folders are listed under
+  # "Dependabot auto-merge" in monte3l/.github blueprint/README.md.
   - package-ecosystem: npm
     directory: /tools/ci
     schedule:
