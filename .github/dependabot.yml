@@ -22,7 +22,9 @@ updates:
 
   # tools/ci/ pins the Claude Code version ci.yml's plugin lane installs. A
   # bump can change what `claude plugin validate --strict` reports, so it
-  # arrives as a reviewed PR with a one-day cooldown.
+  # arrives as a PR with a one-day cooldown. The auto-merge App approves a patch
+  # or minor bump, so it can merge with no human review once the required checks
+  # pass. A major one waits for an owner.
   - package-ecosystem: npm
     directory: /tools/ci
     schedule:
