@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.2](https://github.com/monte3l/m3l-mentor/compare/m3l-mentor--v2.3.1...m3l-mentor--v2.3.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **exam:** say when the stored guide links were checked ([#230](https://github.com/monte3l/m3l-mentor/issues/230)) ([b8753a2](https://github.com/monte3l/m3l-mentor/commit/b8753a25d6ee3f28c432c8322a698a63bc02a65f))
+
 ## [2.3.1](https://github.com/monte3l/m3l-mentor/compare/m3l-mentor--v2.3.0...m3l-mentor--v2.3.1) (2026-12-30)
 
 
